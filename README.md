@@ -1,2 +1,2 @@
 # Geofolio-Lazuardi-Imani
-Geospatial &amp; GIS Portofolio
+Geospatial &amp; GIS Portofolio 

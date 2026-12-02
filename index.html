@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Portofolio GIS, WebGIS, dashboard geospasial, dan analisis data.">
+  <title>Portofolio Geospasial | GIS & Spatial Data</title>
+  <style>
+    :root {
+      --bg: #07111f; --panel: #0d1b2d; --panel-2: #10233a;
+      --line: rgba(148,163,184,.18); --text: #f3f7fc; --muted: #a5b4c8;
+      --blue: #4f8cff; --cyan: #67d7f5; --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    .nav-wrap { position: sticky; top: 0; z-index: 20; background: rgba(7,17,31,.84); border-bottom: 1px solid var(--line); backdrop-filter: blur(18px); }
+    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: .04em; }
+    .brand-mark { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: white; background: linear-gradient(135deg, var(--blue), #2453b9); box-shadow: 0 8px 28px #2563eb3b; }
+    .brand small { display: block; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .16em; }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: 13px; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: white; }
+    .nav-cta { color: white !important; border: 1px solid #477de0; border-radius: 10px; padding: 10px 15px; }
+    .menu-btn { display: none; border: 1px solid var(--line); color: white; background: var(--panel); border-radius: 10px; padding: 8px 11px; font-size: 20px; }
+    .hero { position: relative; overflow: hidden; padding: 92px 0 72px; }
+    .hero:before { content:""; position:absolute; width:520px; height:520px; right:-160px; top:-120px; background: radial-gradient(circle, #1d4ed833, transparent 68%); pointer-events:none; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 54px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; border: 1px solid #3b82f64a; color: #9bc2ff; background: #10284a; border-radius: 999px; padding: 7px 12px; font-size: 11px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .dot { width: 7px; height: 7px; background: #67d7f5; border-radius: 50%; box-shadow: 0 0 12px #67d7f5; }
+    h1 { font-size: clamp(40px, 5.2vw, 68px); line-height: 1.08; letter-spacing: -.055em; margin: 22px 0; max-width: 700px; }
+    .gradient { background: linear-gradient(100deg, #74a8ff, #6fe0f4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { max-width: 600px; color: var(--muted); font-size: 16px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 10px; border-radius: 11px; padding: 13px 18px; font-weight: 750; font-size: 13px; transition: transform .2s, border-color .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: white; background: linear-gradient(135deg, #3478f6, #2558c5); box-shadow: 0 10px 26px #2563eb30; }
+    .btn-secondary { border: 1px solid var(--line); background: #0d1b2d; color: #e4edf8; }
+    .hero-note { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 32px; color: #8193ab; font-size: 12px; }
+    .hero-note span { display: inline-flex; align-items: center; gap: 7px; }
+    .visual { position: relative; min-height: 390px; border: 1px solid #355173; border-radius: 24px; padding: 14px; background: linear-gradient(145deg, #122844, #0b1727); box-shadow: 0 24px 70px #0005; }
+    .map-art { position: absolute; inset: 14px; border-radius: 16px; overflow: hidden; background-color: #0a1929; background-image: linear-gradient(#6a9cd31c 1px, transparent 1px), linear-gradient(90deg, #6a9cd31c 1px, transparent 1px); background-size: 28px 28px; }
+    .map-art svg { width: 100%; height: 100%; position: absolute; inset: 0; }
+    .map-label { position: absolute; z-index: 2; border: 1px solid #6b8cb04a; background: #091728dd; backdrop-filter: blur(10px); border-radius: 12px; padding: 12px 14px; }
+    .map-label strong { display: block; font-size: 12px; }
+    .map-label small { color: var(--muted); font-size: 10px; }
+    .map-label.top { top: 16px; left: 16px; }
+    .map-label.bottom { right: 16px; bottom: 16px; }
+    .map-label .big { font-size: 22px; color: #7db7ff; font-weight: 800; line-height: 1.25; }
+    section { padding: 76px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 30px; }
+    .kicker { color: #77aaff; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { font-size: clamp(28px, 3.3vw, 40px); letter-spacing: -.04em; line-height: 1.2; margin: 8px 0 0; }
+    .section-desc { max-width: 480px; color: var(--muted); font-size: 14px; margin: 0; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .project { min-width: 0; overflow: hidden; background: linear-gradient(180deg, #102137, #0b1727); border: 1px solid var(--line); border-radius: 18px; transition: transform .25s, border-color .25s; }
+    .project:hover { transform: translateY(-5px); border-color: #4f8cff80; }
+    .project-art { height: 190px; position: relative; overflow: hidden; background: #0b1b2e; border-bottom: 1px solid var(--line); }
+    .project-art svg { width: 100%; height: 100%; }
+    .project-body { padding: 21px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 13px; }
+    .tag { color: #9cc4ff; background: #1b3760; border: 1px solid #345b91; border-radius: 6px; padding: 4px 8px; font-size: 10px; font-weight: 750; }
+    .project h3 { margin: 0 0 9px; font-size: 17px; letter-spacing: -.02em; }
+    .project p { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+    .project-link { display: inline-flex; align-items: center; gap: 8px; color: #8bb8ff; font-size: 12px; font-weight: 800; }
+
+    .about-photo-wrap { position: relative; max-width: 340px; margin: 0 auto; }
+    .about-photo-wrap:before { content:""; position:absolute; inset:18px -14px -14px 18px; border:1px solid #3978cf80; border-radius:22px; }
+    .about-photo { display:block; position:relative; width:100%; aspect-ratio:3/4; object-fit:contain; object-position:center top; border-radius:20px; border:1px solid #4778ad80; box-shadow:0 22px 55px #0005; background:#0d1b2d; }
+    .portrait-caption { position:relative; margin:14px 0 0; text-align:center; color:var(--muted); font-size:12px; }
+    .about-content h2 { margin-bottom:18px; }
+    .about-content .about-copy:first-of-type { margin-top:0; }
+    .about-content .about-panel { margin-top:20px; }
+    @media (max-width:900px) { .about-photo-wrap { max-width:300px; } }
+    @media (max-width:640px) { .about-photo-wrap { max-width:250px; margin-bottom:10px; } .about-photo-wrap:before { inset:12px -8px -8px 12px; } }
+
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: start; }
+    .about-panel { padding: 27px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg, #11243a, #0b1727); }
+    .about-panel h3 { margin: 0 0 10px; font-size: 19px; }
+    .about-panel p, .about-copy { color: var(--muted); font-size: 14px; }
+    .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 22px; }
+    .stat { padding: 15px; border: 1px solid var(--line); background: #0b1929; border-radius: 12px; }
+    .stat strong { display: block; color: #8bb8ff; font-size: 20px; }
+    .stat span { color: var(--muted); font-size: 11px; }
+    .skill-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+    .skill { border: 1px solid var(--line); border-radius: 14px; padding: 19px; background: #0c1a2b; }
+    .skill-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; color: #8bb8ff; background: #1b3760; font-weight: 900; margin-bottom: 15px; }
+    .skill h3 { font-size: 14px; margin: 0 0 7px; }
+    .skill p { color: var(--muted); font-size: 12px; margin: 0; }
+    .contact-box { display: flex; align-items: center; justify-content: space-between; gap: 25px; border: 1px solid #34537a; border-radius: 22px; padding: 36px; background: radial-gradient(ellipse at top right, #1d4ed82c, transparent 50%), #0d1b2d; }
+    .contact-box p { max-width: 570px; color: var(--muted); margin-bottom: 0; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: #8091a7; font-size: 11px; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+    .socials { display: flex; gap: 18px; }
+    .socials a:hover { color: white; }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .visual { min-height: 340px; }
+      .project-grid { grid-template-columns: repeat(2, 1fr); }
+      .project:last-child { grid-column: span 2; }
+      .project:last-child .project-art { height: 220px; }
+      .about-grid { grid-template-columns: 1fr; gap: 22px; }
+      .skill-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .container { width: min(100% - 28px, var(--max)); }
+      nav { min-height: 66px; }
+      .menu-btn { display: inline-block; }
+      .nav-links { display: none; position: absolute; left: 14px; right: 14px; top: 72px; padding: 17px; flex-direction: column; align-items: stretch; gap: 0; background: #0d1b2d; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 20px 45px #0008; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 8px; }
+      .nav-cta { text-align: center; margin-top: 6px; }
+      .hero { padding: 58px 0 45px; }
+      h1 { font-size: clamp(38px, 12vw, 54px); }
+      .hero-copy { font-size: 14px; }
+      .visual { min-height: 285px; }
+      section { padding: 55px 0; }
+      .section-head { display: block; }
+      .section-desc { margin-top: 13px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project:last-child { grid-column: auto; }
+      .project-art, .project:last-child .project-art { height: 185px; }
+      .skill-grid { gap: 10px; }
+      .skill { padding: 15px; }
+      .contact-box { padding: 25px; display: block; }
+      .contact-box .btn { margin-top: 20px; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+
+.about-photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid #4778ad80;
+  box-shadow: 0 22px 55px #0005;
+  background: #0d1b2d;
+  display: flex;
+  flex-direction: column;
+}
+
+.about-photo {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center top;
+}
+
+.about-photo-caption {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 16px 12px 18px;
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    #12243a 0%,
+    #0b1728 100%
+  );
+  border-top: 1px solid #4778ad55;
+}
+
+.about-photo-caption strong {
+  color: #f1f6ff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.about-photo-caption span {
+  color: #83baff;
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.project-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.education-card {
+  margin-top: 18px;
+  padding: 22px;
+  border: 1px solid #4778ad55;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #102238, #0b1728);
+  box-shadow: 0 14px 35px #0003;
+}
+
+.education-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.education-logo {
+  flex: 0 0 66px;
+  width: 66px;
+  height: 66px;
+  display: grid;
+  place-items: center;
+  padding: 7px;
+  border: 1px solid #4778ad55;
+  border-radius: 14px;
+  background: #f8fafc;
+}
+
+.education-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.education-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.education-degree {
+  color: #83baff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.education-content h4 {
+  margin: 7px 0;
+  color: #f1f6ff;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.education-content p {
+  margin: 0;
+  color: #b4c5da;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.education-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid #4778ad35;
+}
+
+.education-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #8fa8c7;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.education-meta svg {
+  flex: 0 0 15px;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: #68d6f5;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 420px) {
+  .education-card {
+    padding: 16px;
+  }
+
+  .education-item {
+    gap: 12px;
+  }
+
+  .education-logo {
+    flex-basis: 52px;
+    width: 52px;
+    height: 52px;
+  }
+
+  .education-meta {
+    gap: 9px;
+  }
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.5fr);
+  align-items: start;
+  column-gap: 60px;
+  row-gap: 24px;
+}
+
+.education-card {
+  margin-top: 18px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 18px;
+  border: 1px solid #4778ad55;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #102238, #0b1728);
+  box-shadow: 0 14px 35px #0003;
+}
+
+.education-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.education-logo {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+}
+
+
+/* =================================
+   SKILL DETAIL MODAL
+================================= */
+
+.skill-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+    background: rgba(2, 8, 18, 0.82);
+    backdrop-filter: blur(10px);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+}
+
+.skill-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.skill-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    padding: 35px;
+
+    background: #0c1a2b;
+    border: 1px solid rgba(100, 170, 255, 0.25);
+    border-radius: 18px;
+
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+
+    transform: translateY(20px);
+    transition: 0.3s ease;
+}
+
+.skill-modal.active .skill-modal-content {
+    transform: translateY(0);
+}
+
+/* CLOSE BUTTON */
+
+.skill-close {
+    position: absolute;
+    top: 17px;
+    right: 20px;
+
+    width: 35px;
+    height: 35px;
+
+    border: 1px solid var(--line);
+    border-radius: 9px;
+
+    background: #142740;
+    color: #ffffff;
+
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.skill-close:hover {
+    background: #2563eb;
+}
+
+/* MODAL HEADING */
+
+.skill-label {
+    display: inline-block;
+    margin-bottom: 12px;
+
+    color: #55b8ff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.skill-modal-content h2 {
+    margin: 0 0 12px;
+    color: #ffffff;
+    font-size: 25px;
+}
+
+.skill-description {
+    margin-bottom: 30px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* HORIZONTAL SKILL CHART */
+
+.skill-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+}
+
+.skill-chart-item {
+    width: 100%;
+}
+
+.skill-chart-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 9px;
+
+    color: #dce9fa;
+    font-size: 12px;
+}
+
+.skill-chart-info span:last-child {
+    color: #55b8ff;
+    font-weight: 800;
+}
+
+.skill-chart-track {
+    width: 100%;
+    height: 8px;
+
+    overflow: hidden;
+    border-radius: 20px;
+    background: #1b2c42;
+}
+
+.skill-chart-fill {
+    width: 0;
+    height: 100%;
+
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #38bdf8
+    );
+
+    transition: width 1s ease;
+}
+
+/* MODAL FOOTER */
+
+.skill-footer {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 35px;
+    padding-top: 17px;
+
+    border-top: 1px solid var(--line);
+
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 640px) {
+    .skill-modal-content {
+        padding: 27px 20px;
+    }
+
+    .skill-modal-content h2 {
+        font-size: 21px;
+    }
+
+    .skill-description {
+        font-size: 12px;
+    }
+}
+
+
+/* =====================================
+   INLINE SKILL DETAIL PANEL
+===================================== */
+
+/* Area panel detail */
+.skill-modal {
+    position: relative;
+    inset: auto;
+    z-index: 2;
+
+    display: none;
+    width: 100%;
+
+    padding: 0;
+    margin: 12px 0 18px;
+
+    background: transparent;
+    backdrop-filter: none;
+
+    opacity: 1;
+    visibility: visible;
+
+    transition: none;
+
+    grid-column: 1 / -1;
+}
+
+/* Panel aktif */
+.skill-modal.active {
+    display: block;
+    animation: skillPanelReveal 0.35s ease;
+}
+
+@keyframes skillPanelReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Kontainer detail */
+.skill-modal-content {
+    position: relative;
+
+    width: 100%;
+    max-width: none;
+
+    padding: 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #10243c 0%,
+            #0b192b 60%,
+            #102c45 100%
+        );
+
+    border: 1px solid rgba(76, 166, 255, 0.3);
+    border-radius: 16px;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+    transform: none;
+    transition: none;
+}
+
+/* Garis aksen atas */
+.skill-modal-content::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 30px;
+    right: 30px;
+
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #38bdf8,
+        transparent
+    );
+}
+
+/* Tombol close */
+.skill-close {
+    top: 22px;
+    right: 25px;
+
+    width: 32px;
+    height: 32px;
+
+    color: #a9c8e8;
+    background: #172d47;
+
+    border: 1px solid rgba(130, 180, 230, 0.2);
+    border-radius: 8px;
+
+    font-size: 21px;
+}
+
+.skill-close:hover {
+    color: white;
+    background: #2563eb;
+}
+
+/* Heading */
+.skill-label {
+    color: #55b8ff;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.skill-modal-content h2 {
+    margin: 0 0 10px;
+    color: #f0f6ff;
+    font-size: 23px;
+    font-weight: 750;
+}
+
+.skill-description {
+    max-width: 750px;
+    margin-bottom: 28px;
+
+    color: #9db1c9;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Grafik */
+.skill-chart {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 35px;
+}
+
+.skill-chart-info {
+    color: #dce9fa;
+    font-size: 12px;
+}
+
+.skill-chart-info span:last-child {
+    color: #55b8ff;
+    font-variant-numeric: tabular-nums;
+}
+
+.skill-chart-track {
+    height: 7px;
+    background: #20364e;
+}
+
+/* Footer */
+.skill-footer {
+    margin-top: 28px;
+    padding-top: 16px;
+
+    color: #7892ad;
+    font-size: 9px;
+}
+
+/* Tampilan tablet dan HP */
+@media (max-width: 640px) {
+    .skill-modal-content {
+        padding: 25px 18px;
+    }
+
+    .skill-modal-content h2 {
+        font-size: 20px;
+    }
+
+    .skill-chart {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .skill-close {
+        top: 17px;
+        right: 17px;
+    }
+}
+
+/* Kartu skill yang sedang dipilih */
+
+.skill-card {
+    cursor: pointer;
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+.skill-card:hover {
+    border-color: rgba(85, 184, 255, 0.55);
+    transform: translateY(-3px);
+}
+
+.skill-card.selected {
+    border-color: #38bdf8;
+    background: #112944;
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.12);
+}
+
+/* =====================================
+   ACTIVE SKILL CARD HIGHLIGHT
+===================================== */
+
+.skill-card {
+    cursor: pointer;
+    transition:
+        border-color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(56, 189, 248, 0.55);
+}
+
+.skill-card.selected {
+    border-color: #38bdf8;
+    background: linear-gradient(
+        145deg,
+        #142f4d,
+        #0c1a2b
+    );
+
+    box-shadow:
+        0 0 0 1px rgba(56, 189, 248, 0.15),
+        0 8px 25px rgba(37, 99, 235, 0.15);
+}
+
+/* Highlight icon pada kartu terpilih */
+.skill-card.selected .skill-icon {
+    background: #1e4772;
+    color: #7dd3fc;
+}
+
+  </style>
+</head>
+<body>
+  <header class="nav-wrap">
+    <nav class="container" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda" aria-label="Kembali ke beranda">
+        <span class="brand-mark">⌖</span>
+        <span>GEO<span class="gradient">FOLIO</span><small>GIS · WEBGIS · SPATIAL DATA</small></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#proyek">Projects</a><a href="#tentang">About</a><a href="#keahlian">Skills</a><a href="#kontak" class="nav-cta">Contact Me ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow"><span class="dot"></span> Geospatial portfolio · 2026</div>
+          <h1>Transforming Spatial Data into <span class="gradient">Meaningful Decisions.</span></h1>
+          <p class="hero-copy">I specialized in GIS, WebGIS, interactive dashboards, and geospatial analysis, transforming complex information into clear, measurable, and user-friendly visualizations through automatication developments.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#proyek">Projects Explore <span>↗</span></a>
+            <a class="btn btn-secondary" href="#tentang">About Me <span>↓</span></a>
+          </div>
+          <div class="hero-note"><span>⌖ GIS Spatial Analyst</span><span>▦ Visualization & automatication</span><span>◎ Web Mapping</span></div>
+        </div>
+        <div class="visual reveal" aria-label="Ilustrasi peta geospasial">
+          <div class="map-art">
+            <svg viewBox="0 0 520 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#16436a"/><stop offset="1" stop-color="#10253b"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+              <path d="M-20 80 L70 35 135 63 183 27 250 68 288 40 341 74 394 53 460 91 550 70 550 170 488 192 450 238 384 225 334 274 278 245 235 293 171 261 120 295 62 246 -20 260Z" fill="url(#land)" stroke="#3b6e92" stroke-width="1.4"/>
+              <path d="M-20 125 C70 160 115 98 184 140 S292 175 365 123 S470 140 550 116 M-20 190 C58 155 119 225 195 190 S315 150 375 202 S466 225 550 186 M20 15 C65 85 40 160 90 230 S140 320 110 430 M220 -10 C200 60 258 118 230 180 S252 300 230 440 M370 -10 C330 70 395 120 365 190 S395 300 355 440" fill="none" stroke="#477fa6" stroke-width="1.3" opacity=".75"/>
+              <path d="M28 310 C90 275 125 320 175 287 S258 312 294 274 S390 298 450 252 S510 270 550 245" fill="none" stroke="#6ddcf5" stroke-width="2" opacity=".8"/>
+              <path d="M45 40 C95 90 140 75 180 125 S255 155 300 115 S390 90 450 135" fill="none" stroke="#4e91ff" stroke-width="2.2" opacity=".8"/>
+              <g fill="#78dff5" stroke="#0a1929" stroke-width="4" filter="url(#glow)"><circle cx="180" cy="125" r="6"/><circle cx="300" cy="115" r="6"/><circle cx="294" cy="274" r="6"/><circle cx="450" cy="252" r="6"/></g>
+              <g stroke="#78dff5" stroke-width="1" opacity=".6"><circle cx="180" cy="125" r="16" fill="none"/><circle cx="300" cy="115" r="16" fill="none"/><circle cx="294" cy="274" r="16" fill="none"/></g>
+              <g fill="#9fc6e5" font-size="10" font-family="sans-serif" letter-spacing="2"><text x="30" y="350">SPATIAL NETWORK</text><text x="340" y="35">INDONESIA / GIS</text></g>
+            </svg>
+          </div>
+          <div class="map-label top"><small>GEOSPATIAL WORKFLOW</small><strong>Map · Analyze · Visualize</strong></div>
+          <div class="map-label bottom"><small>DATA TO INSIGHT</small><div class="big">GIS + Data</div><small>Spatial intelligence</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyek">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="kicker">Selected work / 01</div><h2>Signature Projects</h2></div>
+          <p class="section-desc">Selected projects showcasing how data, maps, and technology can help solving problems and supporting informed decision-making.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project reveal">
+            <div class="project-art">           
+              <div class="project-art">
+                <img
+                  src="dashboard-jembatan-preview.png"
+                  alt="Pratinjau Dashboard Trend Jembatan Terpapar Gempa"
+                  loading="lazy"
+                >
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="tags">
+                <span class="tag">GIS DASHBOARD</span>
+                <span class="tag">EARTHQUAKE ANALYSIS</span>
+                <span class="tag">DATA VISUALIZATION</span>
+                <span class="tag">WEBGIS DEVELOPMENT</span>
+              </div>
+
+              <h3>Earthquake Exposure Trends for Bridges Dashboard</h3>
+
+              <p>
+                An interactive GIS dashboard designed to analyze earthquake exposure 
+                affecting bridges across Indonesia, assess bridge conditions based on 
+                condition ratings (NK), and visualize exposure distributions by 
+                geographic region and event timeframe.
+              </p>
+
+              <a
+                class="project-link"
+                href="https://lazuardi-imani.github.io/Dashboard-Trend-Gempa/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Live Demo <span>↗</span>
+              </a>
+
+            </div>
+          </article>
+          <article class="project reveal">
+            <div class="project-art">             
+              <div class="project-art">
+                <img
+                  src="dashboard-kemantapan-preview.png"
+                  alt="Pratinjau Dashboard Trend Jembatan Terpapar Gempa"
+                  loading="lazy"
+                >
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="tags">
+                <span class="tag">GIS DASHBOARD</span>
+                <span class="tag">SPATIAL ANALYSIS</span>
+                <span class="tag">DATA VISUALIZATION</span>
+                <span class="tag">WEBGIS DEVELOPMENT</span>
+              </div>
+
+              <h3>National Bridge Condition Dashboard</h3>
+
+              <p>
+                An interactive GIS dashboard designed to monitor and evaluate 
+                bridge conditions across Indonesia, providing insights into 
+                national bridge condition ratings, regional distribution, and 
+                infrastructure maintenance priorities to support data-driven 
+                decision-making and strategic planning.
+              </p>
+
+              <p>
+                Use this account to get more experiences through the dashboard
+              </p>
+
+              <p>
+                Username  : guest1 <br>
+                Password  : 123456
+              </p>
+              
+
+              <a
+                class="project-link"
+                href="https://lazuardi-imani.github.io/Dashboard-Jbt-2026/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Live Demo <span>↗</span>
+              </a>
+
+            </div>
+          </article>
+          <article class="project reveal">
+            <div class="project-art">             
+              <div class="project-art">
+                <img
+                  src="dashboard-solika-boutique.png"
+                  alt="Pratinjau Dashboard Trend Jembatan Terpapar Gempa"
+                  loading="lazy"
+                >
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="tags">
+                <span class="tag">WEB DEVELOMENT</span>
+                <span class="tag">ANALYTICS</span>
+                <span class="tag">DATA VISUALIZATION</span>
+              </div>
+
+              <h3>Solika Boutique</h3>
+
+              <p>A web-based dashboard designed to streamline Solika Boutique’s sales 
+                and business management operations. The platform provides an intuitive 
+                interface for managing product catalogs, monitoring sales performance, 
+                organizing business information, and customizing store settings. Built 
+                with a modern, elegant design that reflects the boutique’s brand identity, 
+                it aims to improve operational efficiency and support better business 
+                decision-making.
+              </p>
+
+
+              <a
+                class="project-link"
+                href="http://lazuardi-imani.github.io/Solika-Boutique/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Live Demo <span>↗</span>
+              </a>
+
+          </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tentang">
+      <div class="container about-grid">
+        <div class="reveal">
+          <div class="about-photo-wrap">
+            <img
+              class="about-photo"
+              src="lazuardi-imani-portrait.jpg"
+              alt="Foto profesional Lazuardi Imani, S.T."
+              loading="lazy"
+            >
+
+            <div class="about-photo-caption">
+              <strong>Lazuardi Imani, S.T.</strong>
+              <span>GIS &amp; Geospatial</span>
+            </div>
+          </div>
+
+          <div class="education-card">
+            <div class="education-item">
+              <div class="education-logo">
+                <img
+                  src="itenas-logo.png"
+                  alt="Logo Institut Teknologi Nasional Bandung"
+                  loading="lazy"
+                >
+              </div>
+
+              <div class="education-content">
+                <span class="education-degree">Bachelor's Degree</span>
+
+                <h4>S1 - Teknik Geodesi dan Geomatika</h4>
+
+                <p>Institut Teknologi Nasional (Itenas)</p>
+
+                <div class="education-meta">
+                  <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="3" y="5" width="18" height="16" rx="2"/>
+                      <path d="M16 3v4M8 3v4M3 10h18"/>
+                    </svg>
+                    2014 – 2018
+                  </span>
+
+                  <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                      <circle cx="12" cy="10" r="2.5"/>
+                    </svg>
+                    Bandung, Jawa Barat
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal about-content">
+          <div class="kicker">About / 02</div>
+          <h2>Bridging Spatial Intelligence and Digital Development.</h2>
+          <p class="about-copy">
+            I am <strong>Lazuardi Imani, S.T.</strong>, with a strong interest in geospatial technology, web development, and spatial data analysis. My focus is on transforming geographic data into meaningful digital solutions through Geographic Information Systems (GIS), interactive WebGIS applications, and data-driven dashboards.
+          </p>
+          <p class="about-copy">
+            By combining spatial analysis with software development, I aim to build intuitive and functional applications that go beyond mapping. My goal is to make complex spatial information more accessible through interactive visualization, efficient data exploration, and insights that support informed, location-based decision-making.
+          </p>
+          <div class="about-panel"><h3>Profesional Focus</h3><p>WebGIS Development · Spatial Analyst · Data Visualization Dashboard · Infrastructure Mapping</p></div>
+          <div class="stat-row"><div class="stat"><strong>GIS</strong><span>Spatial data & mapping</span></div><div class="stat"><strong>Development</strong><span>Interactive web maps</span></div><div class="stat"><strong>Dashboard</strong><span>Data-driven insights</span></div><div class="stat"><strong>Analysis</strong><span>Spatial problem solving</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="keahlian">
+      <div class="container">
+        <div class="section-head reveal"><div><div class="kicker">Capabilities / 03</div><h2>Skills & Technologies</h2></div><p class="section-desc">Bagian ini dapat disesuaikan dengan perangkat dan bahasa pemrograman yang benar-benar Anda kuasai.</p></div>
+        <div class="skill-grid">
+
+          <article class="skill reveal skill-card"
+                    data-skill="gis"
+                    tabindex="0"
+                    role="button"
+                    aria-haspopup="dialog">
+            <div class="skill-icon">⌖</div>
+            <h3>GIS & Pemetaan</h3>
+            <p>Data geografis, peta tematik, manajemen layer, dan kartografi.</p>
+          </article>
+
+          <article class="skill reveal skill-card"
+                    data-skill="spatial"
+                    tabindex="0"
+                    role="button"
+                    aria-haspopup="dialog">
+            <div class="skill-icon">◎</div>
+            <h3>Analisis Spasial</h3>
+            <p>Analisis lokasi, overlay, buffer, dan interpretasi pola spasial.</p>
+        </article>
+
+        <article class="skill reveal skill-card"
+                    data-skill="webgis"
+                    tabindex="0"
+                    role="button"
+                    aria-haspopup="dialog">
+            <div class="skill-icon">⌘</div>
+            <h3>WebGIS</h3>
+            <p>Peta web interaktif, layer, popup, filter, dan pencarian objek.</p>
+          </article>
+
+          <article class="skill reveal skill-card"
+                    data-skill="dashboard"
+                    tabindex="0"
+                    role="button"
+                    aria-haspopup="dialog">
+            <div class="skill-icon">▥</div>
+            <h3>Dashboard Data</h3>
+            <p>KPI, grafik, tabel interaktif, serta penyajian insight.</p>
+          </article>
+
+          <article class="skill reveal skill-card"
+                    data-skill="frontend"
+                    tabindex="0"
+                    role="button"
+                    aria-haspopup="dialog">
+            <div class="skill-icon">JS</div>
+            <h3>HTML, CSS & JavaScript</h3>
+            <p>Antarmuka web responsif dan interaksi sisi klien.</p>
+          </article>
+
+          <article class="skill reveal skill-card"
+                    data-skill="visualization"
+                    tabindex="0"
+                    role="button"
+                    aria-haspopup="dialog">
+            <div class="skill-icon">↗</div>
+            <h3>Visualisasi Data</h3>
+            <p>Grafik, indikator, ringkasan statistik, dan komunikasi data.</p>
+          </article>
+
+          <article class="skill reveal skill-card"
+                    data-skill="integration"
+                    tabindex="0"
+                    role="button"
+                    aria-haspopup="dialog">
+            <div class="skill-icon">⌁</div>
+            <h3>Integrasi Data</h3>
+            <p>Penggabungan sumber data dan penyusunan alur kerja analisis.</p>
+          </article>
+
+          <article class="skill reveal skill-card"
+                    data-skill="github"
+                    tabindex="0"
+                    role="button"
+                    aria-haspopup="dialog">
+            <div class="skill-icon">GH</div>
+            <h3>GitHub Pages</h3>
+            <p>Version control dasar dan publikasi website statis.</p>
+          </article>
+
+        </div>
+
+        <!-- SKILL DETAIL MODAL -->
+        <div class="skill-modal" id="skillModal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="skillTitle"
+            aria-hidden="true">
+
+            <div class="skill-modal-content">
+
+                <!-- Tombol Close -->
+                <button class="skill-close"
+                        id="closeSkill"
+                        aria-label="Close skill details">
+                    &times;
+                </button>
+
+                <!-- Judul -->
+                <span class="skill-label">
+                    TECHNICAL COMPETENCY
+                </span>
+
+                <h2 id="skillTitle">
+                    GIS & Pemetaan
+                </h2>
+
+                <p class="skill-description">
+                    Technical skill assessment and proficiency level.
+                </p>
+
+                <!-- Horizontal Skill Chart -->
+                <div id="skillChart" class="skill-chart">
+
+                    <!-- Chart akan dibuat menggunakan JavaScript -->
+
+                </div>
+
+                <!-- Footer -->
+                <div class="skill-footer">
+                    <span>PROFICIENCY SCALE</span>
+                    <span>0 – 100%</span>
+                </div>
+
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div><div class="kicker">Let's connect / 04</div><h2>Transforming spatial data into real-world impact.</h2><p>Let's connect and discuss GIS, WebGIS, dashboard, data visualization projects, or geospatial collaborations.</p></div>
+          <a class="btn btn-primary" href="mailto:emailanda@example.com">Contact me ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-row"><span>© <span id="year"></span> GEO<span class="gradient">FOLIO</span>. Driven by curiosity and datas.</span><div class="socials"><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/lazuardi-imani-3b4595453/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="#beranda">Kembali ke atas ↑</a></div></div></footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.setAttribute('aria-label', isOpen ? 'Tutup navigasi' : 'Buka navigasi');
+      menuBtn.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.setAttribute('aria-label', 'Buka navigasi');
+      menuBtn.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  
+    /* =====================================
+      INLINE SKILL DETAIL PANEL
+    ===================================== */
+
+    const skillModal = document.getElementById("skillModal");
+    const skillTitle = document.getElementById("skillTitle");
+    const skillDescription = document.querySelector(".skill-description");
+    const skillChart = document.getElementById("skillChart");
+    const closeSkill = document.getElementById("closeSkill");
+
+    const skillGrid = document.querySelector(".skill-grid");
+
+    // Data kompetensi
+    const skillDetails = {
+        gis: {
+            title: "GIS & Pemetaan",
+            description: "Pengelolaan data geospasial, pemetaan infrastruktur, kartografi, serta penyusunan informasi spasial untuk mendukung pengelolaan aset jalan dan jembatan.",
+            items: [
+                { name: "ArcGIS Pro", value: 85 },
+                { name: "ArcGIS Desktop", value: 85 },
+                { name: "Geospatial Data Management", value: 85 },
+                { name: "Cartography", value: 80 }
+            ]
+        },
+
+        spatial: {
+            title: "Analisis Spasial",
+            description: "Analisis dan pemodelan spasial untuk mengidentifikasi pola, hubungan geografis, serta potensi risiko pada infrastruktur.",
+            items: [
+                { name: "Spatial Analysis", value: 85 },
+                { name: "Geoprocessing", value: 85 },
+                { name: "Buffer & Overlay", value: 85 },
+                { name: "Spatial Modeling", value: 75 }
+            ]
+        },
+
+        webgis: {
+            title: "WebGIS",
+            description: "Pengembangan dan konfigurasi aplikasi GIS berbasis web untuk menyajikan data geospasial secara interaktif dan mudah diakses.",
+            items: [
+                { name: "ArcGIS Experience Builder", value: 85 },
+                { name: "ArcGIS Online", value: 85 },
+                { name: "Web Map Configuration", value: 85 },
+                { name: "Leaflet.js", value: 65 }
+            ]
+        },
+
+        dashboard: {
+            title: "Dashboard Data",
+            description: "Pengembangan dashboard monitoring infrastruktur melalui integrasi peta, indikator kinerja, grafik, dan tabel interaktif.",
+            items: [
+                { name: "ArcGIS Dashboards", value: 85 },
+                { name: "Data Visualization", value: 85 },
+                { name: "KPI & Indicators", value: 80 },
+                { name: "Interactive Reporting", value: 80 }
+            ]
+        },
+
+        frontend: {
+            title: "HTML, CSS & JavaScript",
+            description: "Pengembangan antarmuka web responsif dan interaksi pengguna untuk mendukung aplikasi WebGIS dan dashboard.",
+            items: [
+                { name: "HTML", value: 75 },
+                { name: "CSS", value: 75 },
+                { name: "JavaScript", value: 70 },
+                { name: "Responsive Design", value: 70 }
+            ]
+        },
+
+        visualization: {
+            title: "Visualisasi Data",
+            description: "Transformasi data teknis dan geospasial menjadi informasi visual yang komunikatif untuk mendukung analisis dan pengambilan keputusan.",
+            items: [
+                { name: "Thematic Mapping", value: 85 },
+                { name: "Charts & Graphs", value: 80 },
+                { name: "Spatial Visualization", value: 85 },
+                { name: "Dashboard Design", value: 80 }
+            ]
+        },
+
+        integration: {
+            title: "Integrasi Data",
+            description: "Pengelolaan dan integrasi berbagai sumber data geospasial untuk membangun alur kerja GIS yang terstruktur.",
+            items: [
+                { name: "Geodatabase", value: 80 },
+                { name: "Feature Services", value: 80 },
+                { name: "Data Conversion", value: 85 },
+                { name: "Data Integration", value: 80 }
+            ]
+        },
+
+        github: {
+            title: "GitHub Pages",
+            description: "Pengelolaan repository, version control dasar, dan publikasi website portofolio menggunakan GitHub Pages.",
+            items: [
+                { name: "GitHub Repository", value: 80 },
+                { name: "GitHub Pages", value: 75 },
+                { name: "HTML Deployment", value: 80 },
+                { name: "Version Control", value: 70 }
+            ]
+        }
+    };
+
+    // Menempatkan panel setelah baris kartu yang dipilih
+    function positionSkillPanel(selectedCard) {
+
+        const cards = Array.from(
+            skillGrid.querySelectorAll(".skill-card")
+        );
+
+        const selectedTop = selectedCard.getBoundingClientRect().top;
+
+        // Cari kartu pertama pada baris berikutnya
+        const nextRowCard = cards.find(card => {
+            return card.getBoundingClientRect().top > selectedTop + 2;
+        });
+
+        if (nextRowCard) {
+            skillGrid.insertBefore(skillModal, nextRowCard);
+        } else {
+            skillGrid.appendChild(skillModal);
+        }
+    }
+
+    // Membuat grafik kompetensi
+    function renderSkillChart(items) {
+
+        skillChart.innerHTML = "";
+
+        items.forEach(item => {
+
+            const chartItem = document.createElement("div");
+            chartItem.className = "skill-chart-item";
+
+            chartItem.innerHTML = `
+                <div class="skill-chart-info">
+                    <span>${item.name}</span>
+                    <span>${item.value}%</span>
+                </div>
+
+                <div class="skill-chart-track">
+                    <div class="skill-chart-fill"></div>
+                </div>
+            `;
+
+            skillChart.appendChild(chartItem);
+
+            const fill = chartItem.querySelector(
+                ".skill-chart-fill"
+            );
+
+            requestAnimationFrame(() => {
+                fill.style.width = item.value + "%";
+            });
+        });
+    }
+
+  // Membuka detail skill
+  function openSkillModal(skillKey, selectedCard) {
+
+      const skill = skillDetails[skillKey];
+
+      if (!skill || !skillGrid) return;
+
+      // Isi konten panel
+      skillTitle.textContent = skill.title;
+      skillDescription.textContent = skill.description;
+
+      renderSkillChart(skill.items);
+
+      // Tampilkan panel pada posisi permanen
+      skillModal.classList.add("active");
+      skillModal.setAttribute("aria-hidden", "false");
+
+      // Tandai kartu yang sedang aktif
+      document.querySelectorAll(".skill-card").forEach(card => {
+          card.classList.remove("selected");
+      });
+
+      selectedCard.classList.add("selected");
+
+      // Arahkan tampilan pengguna ke detail skill
+      setTimeout(() => {
+
+          skillModal.scrollIntoView({
+              behavior: "smooth",
+              block: "center"
+          });
+
+      }, 150);
+
+  }
+
+    // Hubungkan semua kartu skill
+    document.querySelectorAll(".skill-card").forEach(card => {
+
+        card.addEventListener("click", () => {
+
+            const skillKey = card.dataset.skill;
+
+            // Jika kartu yang sama diklik kembali, tutup panel
+            if (
+                skillModal.classList.contains("active") &&
+                skillTitle.textContent === skillDetails[skillKey].title
+            ) {
+                closeSkillModal();
+                return;
+            }
+
+            openSkillModal(skillKey, card);
+        });
+
+        // Dukungan keyboard
+        card.addEventListener("keydown", event => {
+
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                card.click();
+            }
+        });
+    });
+
+    // Menutup panel
+    function closeSkillModal() {
+
+        skillModal.classList.remove("active");
+        skillModal.setAttribute("aria-hidden", "true");
+
+        document.querySelectorAll(".skill-card").forEach(card => {
+            card.classList.remove("selected");
+        });
+    }
+
+    // Tombol close
+    closeSkill.addEventListener("click", closeSkillModal);
+
+    // Tombol Escape
+    document.addEventListener("keydown", event => {
+
+        if (
+            event.key === "Escape" &&
+            skillModal.classList.contains("active")
+        ) {
+            closeSkillModal();
+        }
+    });
+
+  </script>
+</body>
+</html>

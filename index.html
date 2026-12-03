@@ -761,6 +761,960 @@
     color: #7dd3fc;
 }
 
+/* =========================================
+   MAP GALLERY SECTION
+========================================= */
+
+#map-gallery {
+    padding: 100px 0;
+    border-top: 1px solid var(--line);
+}
+
+/* Gallery Introduction */
+
+.gallery-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    padding: 35px;
+    margin-bottom: 35px;
+    border: 1px solid rgba(56, 189, 248, 0.18);
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 90% 20%, rgba(37, 99, 235, 0.15), transparent 35%),
+        linear-gradient(135deg, #10243b, #0b1929);
+}
+
+.gallery-intro-text {
+    max-width: 650px;
+}
+
+.gallery-label {
+    color: #38bdf8;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.gallery-intro h3 {
+    margin: 12px 0;
+    font-size: clamp(22px, 3vw, 32px);
+    line-height: 1.3;
+}
+
+.gallery-intro p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.gallery-counter {
+    min-width: 130px;
+    text-align: center;
+    padding: 20px;
+    border-left: 1px solid var(--line);
+}
+
+.counter-number {
+    display: block;
+    color: #7dd3fc;
+    font-size: 38px;
+    font-weight: 800;
+}
+
+.counter-label {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* Gallery Filters */
+
+.gallery-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.gallery-filter {
+    padding: 9px 16px;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    background: #0c1a2b;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.gallery-filter:hover,
+.gallery-filter.active {
+    color: #e0f2fe;
+    border-color: #38bdf8;
+    background: rgba(14, 116, 144, 0.2);
+}
+
+/* Map Gallery Grid */
+
+.map-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .map-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    #map-gallery {
+        padding: 70px 0;
+    }
+
+    .gallery-intro {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px;
+    }
+
+    .gallery-counter {
+        width: 100%;
+        text-align: left;
+        border-left: none;
+        border-top: 1px solid var(--line);
+        padding: 18px 0 0;
+    }
+
+    .map-gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.map-card {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #0c1a2b;
+    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+/* MAP CARD ENTRANCE ANIMATION */
+
+@keyframes mapCardFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.map-card {
+    animation: mapCardFadeUp 0.55s ease both;
+}
+.map-card:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.map-card:nth-child(2) {
+    animation-delay: 0.12s;
+}
+
+.map-card:nth-child(3) {
+    animation-delay: 0.19s;
+}
+
+.map-card:nth-child(4) {
+    animation-delay: 0.26s;
+}
+
+.map-card:nth-child(5) {
+    animation-delay: 0.33s;
+}
+
+.map-card:nth-child(6) {
+    animation-delay: 0.40s;
+}
+
+.map-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(56, 189, 248, .55);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .22);
+}
+
+.map-card-image {
+    height: 205px;
+    position: relative;
+    overflow: hidden;
+    background: #10243b;
+}
+
+.map-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(135deg, rgba(14, 116, 144, .25), transparent),
+        #10243b;
+}
+
+.map-placeholder::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(125, 211, 252, .25);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 25px rgba(125, 211, 252, .035),
+        0 0 0 55px rgba(125, 211, 252, .025);
+}
+
+.map-placeholder::after {
+    content: "";
+    position: absolute;
+    width: 150%;
+    height: 1px;
+    background: rgba(125, 211, 252, .2);
+    transform: rotate(-25deg);
+}
+
+.map-placeholder span,
+.map-placeholder strong {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.map-placeholder span {
+    color: #7dd3fc;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.map-placeholder strong {
+    color: #e0f2fe;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.map-infrastructure {
+    background: linear-gradient(135deg, #102c46, #164e63);
+}
+
+.map-bridge {
+    background: linear-gradient(135deg, #172554, #155e75);
+}
+
+.map-disaster {
+    background: linear-gradient(135deg, #3b1d36, #713f46);
+}
+
+.map-spatial {
+    background: linear-gradient(135deg, #163b3b, #155e75);
+}
+
+.map-remote {
+    background: linear-gradient(135deg, #233b52, #365b63);
+}
+
+.map-shms {
+    background: linear-gradient(135deg, #172554, #164e63);
+}
+
+.map-card-number {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    z-index: 2;
+    padding: 6px 9px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 5px;
+    background: rgba(5, 15, 30, .7);
+    color: #bae6fd;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.map-card-content {
+    padding: 19px;
+}
+
+.map-card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    color: #7dd3fc;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.map-card-meta span:last-child {
+    color: var(--muted);
+}
+
+.map-card-content h3 {
+    margin: 13px 0 8px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.map-card-content p {
+    min-height: 58px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.map-view-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #7dd3fc;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.map-view-btn span {
+    font-size: 16px;
+    transition: transform .2s ease;
+}
+
+.map-view-btn:hover span {
+    transform: translate(3px, -3px);
+}
+
+/* =========================================
+   MAP DETAIL VIEWER
+========================================= */
+
+.map-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: rgba(3, 10, 20, .88);
+    backdrop-filter: blur(12px);
+}
+
+.map-viewer.active {
+    display: flex;
+    animation: viewerFadeIn .25s ease;
+}
+
+@keyframes viewerFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.map-viewer-content {
+    width: 100%;
+    max-width: 1000px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid rgba(56, 189, 248, .25);
+    border-radius: 18px;
+    background: #0b1929;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, .5);
+}
+
+.map-viewer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--line);
+}
+
+.viewer-label {
+    color: #38bdf8;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.map-viewer-header h2 {
+    margin: 8px 0 0;
+    font-size: 22px;
+}
+
+.viewer-close {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #14263b;
+    color: #e0f2fe;
+    font-size: 25px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.viewer-close:hover {
+    background: #164e63;
+    border-color: #38bdf8;
+}
+
+.viewer-map-preview {
+    width: 100%;
+    min-height: 420px;
+    padding: 20px;
+    background: #10243b;
+}
+
+.viewer-map-placeholder {
+    width: 100%;
+    height: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    border: 1px dashed rgba(125, 211, 252, .3);
+    background:
+        radial-gradient(circle at center, rgba(14, 116, 144, .2), transparent 60%),
+        #0c1a2b;
+}
+
+.viewer-map-placeholder span {
+    color: #7dd3fc;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.viewer-map-placeholder strong {
+    color: #e0f2fe;
+    font-size: 22px;
+    text-align: center;
+}
+
+.viewer-information {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 30px;
+    padding: 28px;
+}
+
+.viewer-description p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.viewer-metadata {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.viewer-meta-item {
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #10243b;
+}
+
+.viewer-meta-item span {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.viewer-meta-item strong {
+    color: #bae6fd;
+    font-size: 11px;
+}
+
+.viewer-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 28px;
+    border-top: 1px solid var(--line);
+}
+
+.viewer-navigation > span {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.viewer-nav-btn {
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #10243b;
+    color: #bae6fd;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.viewer-nav-btn:hover {
+    border-color: #38bdf8;
+    background: #164e63;
+}
+
+@media (max-width: 640px) {
+    .map-viewer {
+        padding: 10px;
+    }
+
+    .map-viewer-content {
+        max-height: 94vh;
+    }
+
+    .map-viewer-header {
+        padding: 18px;
+    }
+
+    .map-viewer-header h2 {
+        font-size: 17px;
+    }
+
+    .viewer-map-preview {
+        min-height: 260px;
+        padding: 12px;
+    }
+
+    .viewer-map-placeholder {
+        height: 235px;
+    }
+
+    .viewer-map-placeholder strong {
+        font-size: 16px;
+    }
+
+    .viewer-information {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .viewer-navigation {
+        padding: 15px;
+        gap: 8px;
+    }
+
+    .viewer-nav-btn {
+        padding: 9px;
+        font-size: 9px;
+    }
+}
+/* MAP GALLERY THUMBNAIL */
+
+.map-gallery-thumbnail {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.map-card:hover .map-gallery-thumbnail {
+    transform: scale(1.05);
+}
+
+
+/* =================================
+   MAP CATEGORY OVERVIEW
+================================= */
+
+.map-category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.map-category-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 220px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #0c1a2b;
+    cursor: pointer;
+    text-align: left;
+    transition: .3s ease;
+}
+
+.map-category-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(56, 189, 248, .65);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .25);
+}
+
+.category-card-visual {
+    position: relative;
+    height: 125px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at center, rgba(56,189,248,.2), transparent 55%),
+        linear-gradient(135deg, #102c46, #0b1929);
+}
+
+.category-card-visual::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border: 1px solid rgba(125, 211, 252, .2);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 20px rgba(125, 211, 252, .035),
+        0 0 0 45px rgba(125, 211, 252, .025);
+}
+
+.category-card-icon {
+    position: relative;
+    z-index: 1;
+    color: #7dd3fc;
+    font-size: 42px;
+    font-weight: 300;
+}
+
+.category-card-info {
+    padding: 18px;
+}
+
+.category-card-info h3 {
+    margin: 0 0 8px;
+    color: #e0f2fe;
+    font-size: 15px;
+}
+
+.category-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.category-card-count {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.category-card-action {
+    color: #7dd3fc;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.map-category-card:hover .category-card-action {
+    color: #ffffff;
+}
+
+/* CATEGORY THEMES */
+
+.category-infrastructure .category-card-visual {
+    background: linear-gradient(135deg, #102c46, #164e63);
+}
+
+.category-bridge-road .category-card-visual {
+    background: linear-gradient(135deg, #172554, #155e75);
+}
+
+.category-disaster .category-card-visual {
+    background: linear-gradient(135deg, #3b1d36, #713f46);
+}
+
+.category-spatial .category-card-visual {
+    background: linear-gradient(135deg, #163b3b, #155e75);
+}
+
+.category-remote-sensing .category-card-visual {
+    background: linear-gradient(135deg, #233b52, #365b63);
+}
+
+.category-shms .category-card-visual {
+    background: linear-gradient(135deg, #172554, #164e63);
+}
+
+/* COLLECTION HEADER */
+
+.map-collection-header {
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin: 35px 0 25px;
+    padding: 25px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #10243b, #0b1929);
+}
+
+.map-collection-header.active {
+    display: flex;
+}
+
+.collection-back-btn {
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #0c1a2b;
+    color: #7dd3fc;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.collection-heading h3 {
+    margin: 10px 0 6px;
+    color: #e0f2fe;
+    font-size: 22px;
+}
+
+.collection-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.collection-total {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 75px;
+}
+
+.collection-total strong {
+    color: #7dd3fc;
+    font-size: 30px;
+}
+
+.collection-total span {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+    font-weight: 800;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .map-category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .map-category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .map-collection-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .collection-total {
+        flex-direction: row;
+        gap: 10px;
+    }
+}
+
+
+/* MAP COLLECTION - HIDDEN BY DEFAULT */
+.map-collection-header,
+.gallery-filters,
+.map-gallery-grid {
+    display: none;
+}
+
+/* MAP COLLECTION BACK BUTTON */
+.map-collection-back {
+    display: none;
+    margin-bottom: 24px;
+}
+
+.collection-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #cbd5e1;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.collection-back-btn:hover {
+    background: rgba(56, 189, 248, 0.10);
+    border-color: #38bdf8;
+    color: #38bdf8;
+}
+
+.collection-back-btn span {
+    font-size: 17px;
+}
+
+/* MAP VIEWER IMAGE */
+.viewer-map-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 550px;
+    object-fit: contain;
+    margin: auto;
+}
+/* IMAGE ONLY MAP GALLERY */
+
+.map-card {
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.map-card-image {
+    height: 240px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.map-gallery-thumbnail {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.map-card:hover .map-gallery-thumbnail {
+    transform: scale(1.04);
+}
+/* =================================
+   PROJECT IMAGE GALLERY VIEWER
+================================= */
+
+.viewer-map-image {
+    width: 100%;
+    height: auto;
+    max-height: 650px;
+    display: block;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+.viewer-gallery-section {
+    padding: 18px 20px 22px;
+    background: #0c1a2b;
+    border-top: 1px solid rgba(125, 211, 252, .12);
+}
+
+.viewer-gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.viewer-gallery-header > span:last-child {
+    color: #7dd3fc;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.viewer-gallery-thumbnails {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 3px 2px 10px;
+}
+
+.viewer-gallery-thumb {
+    flex: 0 0 125px;
+    height: 82px;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: #10243b;
+    cursor: pointer;
+    opacity: .65;
+    transition: .25s ease;
+}
+
+.viewer-gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.viewer-gallery-thumb:hover {
+    opacity: 1;
+    border-color: rgba(56, 189, 248, .6);
+}
+
+.viewer-gallery-thumb.active {
+    opacity: 1;
+    border-color: #38bdf8;
+    box-shadow: 0 0 12px rgba(56, 189, 248, .2);
+}
+
+@media (max-width: 640px) {
+    .viewer-map-image {
+        max-height: 350px;
+    }
+
+    .viewer-gallery-section {
+        padding: 14px 12px;
+    }
+
+    .viewer-gallery-thumb {
+        flex-basis: 95px;
+        height: 68px;
+    }
+}
+
   </style>
 </head>
 <body>
@@ -1151,6 +2105,160 @@
       </div>
     </section>
 
+<!-- MAP GALLERY SECTION -->
+<section id="map-gallery">
+    <div class="container">
+
+        <div class="section-head reveal">
+            <div>
+                <div class="kicker">Cartographic Works / 04</div>
+                <h2>Map Gallery</h2>
+            </div>
+
+            <p class="section-desc">
+                A collection of geospatial maps, infrastructure mapping,
+                spatial analysis, and thematic cartographic works.
+            </p>
+        </div>
+
+        <!-- Gallery Introduction -->
+        <div class="gallery-intro reveal">
+            <div class="gallery-intro-text">
+                <span class="gallery-label">GEOSPATIAL COLLECTION</span>
+                <h3>Maps That Turn Data Into Spatial Insights.</h3>
+                <p>
+                    Explore selected mapping works covering infrastructure
+                    monitoring, bridge and road assets, disaster risk,
+                    spatial analysis, and remote sensing.
+                </p>
+            </div>
+
+            <div class="gallery-counter">
+                <span class="counter-number">00</span>
+                <span class="counter-label">MAP COLLECTION</span>
+            </div>
+        </div>
+
+        <!-- MAP CATEGORY OVERVIEW -->
+        <div class="map-category-grid" id="mapCategoryGrid">
+
+            <!-- Category cards will be generated from Supabase -->
+
+        </div>
+
+      <!-- BACK TO MAP CATEGORIES -->
+      <div class="map-collection-back">
+          <button type="button" id="backToCategories" class="collection-back-btn">
+              <span>←</span> Back to Categories
+          </button>
+      </div>
+
+      <!-- Map Gallery Grid -->
+      <div class="map-gallery-grid" id="mapGalleryGrid">
+
+          
+      </div>
+
+    </div>
+
+<!-- MAP DETAIL VIEWER -->
+<div class="map-viewer" id="mapViewer" aria-hidden="true">
+
+    <div class="map-viewer-content">
+
+        <!-- Viewer Header -->
+        <div class="map-viewer-header">
+            <div>
+                <span class="viewer-label">GEOFOLIO / MAP COLLECTION</span>
+                <h2 id="viewerTitle">Map Title</h2>
+            </div>
+
+            <button class="viewer-close" id="closeMapViewer"
+                type="button" aria-label="Close map viewer">
+                &times;
+            </button>
+        </div>
+
+        <!-- Map Preview -->
+        <div class="viewer-map-preview" id="viewerMapPreview">
+            <div class="viewer-map-placeholder">
+                <span>MAP PREVIEW</span>
+                <strong id="viewerPreviewTitle">MAP COLLECTION</strong>
+            </div>
+        </div>
+
+        <!-- Project Image Gallery -->
+        <div class="viewer-gallery-section" id="viewerGallerySection"
+            style="display: none;">
+
+            <div class="viewer-gallery-header">
+                <span class="viewer-label">PROJECT IMAGE GALLERY</span>
+                <span id="viewerImageCounter">01 / 01</span>
+            </div>
+
+            <div class="viewer-gallery-thumbnails" id="viewerGalleryThumbnails">
+            </div>
+
+        </div>
+
+        <!-- Map Information -->
+        <div class="viewer-information">
+
+            <div class="viewer-description">
+                <span class="viewer-label">ABOUT THIS MAP</span>
+                <p id="viewerDescription">
+                    Map description will appear here.
+                </p>
+            </div>
+
+            <div class="viewer-metadata">
+
+                <div class="viewer-meta-item">
+                    <span>CATEGORY</span>
+                    <strong id="viewerCategory">-</strong>
+                </div>
+
+                <div class="viewer-meta-item">
+                    <span>YEAR</span>
+                    <strong id="viewerYear">-</strong>
+                </div>
+
+                <div class="viewer-meta-item">
+                    <span>SOFTWARE</span>
+                    <strong id="viewerSoftware">-</strong>
+                </div>
+
+                <div class="viewer-meta-item">
+                    <span>METHOD</span>
+                    <strong id="viewerMethod">-</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Viewer Navigation -->
+        <div class="viewer-navigation">
+
+            <button type="button" id="previousMap" class="viewer-nav-btn">
+                <span>←</span> Previous Map
+            </button>
+
+            <span id="viewerCounter">01 / 06</span>
+
+            <button type="button" id="nextMap" class="viewer-nav-btn">
+                Next Map <span>→</span>
+            </button>
+
+        </div>
+
+    </div>
+</div>
+<!-- END MAP DETAIL VIEWER -->
+
+</section>
+<!-- END MAP GALLERY SECTION -->
+
     <section id="kontak">
       <div class="container">
         <div class="contact-box reveal">
@@ -1162,7 +2270,48 @@
   </main>
 
   <footer><div class="container footer-row"><span>© <span id="year"></span> GEO<span class="gradient">FOLIO</span>. Driven by curiosity and datas.</span><div class="socials"><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/lazuardi-imani-3b4595453/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="#beranda">Kembali ke atas ↑</a></div></div></footer>
+
+  <!-- SUPABASE JAVASCRIPT LIBRARY -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script>
+
+    /* =================================
+      SUPABASE CONFIGURATION
+    ================================= */
+
+    const SUPABASE_URL = "https://hgfgvekfbnksaitfoqdc.supabase.co";
+
+    const SUPABASE_ANON_KEY = "sb_publishable_D6rKMAaHIZ262Tyvmna51g_6aaayTsq";
+
+    const supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+    );
+
+    /* =================================
+      TEST SUPABASE CONNECTION
+    ================================= */
+
+    async function testSupabaseConnection() {
+
+        const { data, error } = await supabaseClient
+            .from("maps")
+            .select("*")
+            .eq("is_published", true);
+
+        if (error) {
+            console.error("Supabase connection failed:", error);
+            return;
+        }
+
+        console.log("Supabase connected successfully!");
+        console.log("Published maps:", data);
+
+    }
+
+    testSupabaseConnection();
+
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
     menuBtn.addEventListener('click', () => {
@@ -1188,7 +2337,323 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
+    /* =================================
+      MAP GALLERY CATEGORY DATA
+    ================================= */
+
+    const mapCategories = [
+        {
+            id: "infrastructure",
+            title: "Infrastructure Mapping",
+            description: "National infrastructure networks and asset mapping.",
+            icon: "⌖"
+        },
+        {
+            id: "bridge-road",
+            title: "Bridge & Road Asset",
+            description: "Spatial visualization of road and bridge assets.",
+            icon: "▤"
+        },
+        {
+            id: "disaster",
+            title: "Disaster & Risk Mapping",
+            description: "Disaster exposure, vulnerability, and risk analysis.",
+            icon: "⌁"
+        },
+        {
+            id: "spatial",
+            title: "Spatial Analysis",
+            description: "Geospatial analysis and location-based insights.",
+            icon: "◎"
+        },
+        {
+            id: "remote-sensing",
+            title: "Remote Sensing",
+            description: "Satellite imagery and earth observation projects.",
+            icon: "◉"
+        },
+        {
+            id: "shms",
+            title: "SHMS & Structural Monitoring",
+            description: "Structural health monitoring and bridge intelligence.",
+            icon: "⌘"
+        }
+    ];
   
+    /* =================================
+      LOAD MAP GALLERY DATA FROM SUPABASE
+    ================================= */
+
+    let mapGalleryData = [];
+
+    async function loadMapCategories() {
+
+        const { data, error } = await supabaseClient
+            .from("maps")
+            .select(`
+                id,
+                title,
+                category,
+                description,
+                year,
+                software,
+                method,
+                image_path,
+                alt_text,
+                is_featured,
+                is_published,
+                sort_order
+            `)
+            .eq("is_published", true)
+            .order("sort_order", { ascending: true })
+            .order("created_at", { ascending: false });
+
+        if (error) {
+            console.error("Failed to load map gallery:", error);
+            return;
+        }
+
+        // Store map records
+        mapGalleryData = data || [];
+
+        // Calculate map count per category
+        const categoryCounts = {};
+
+        mapGalleryData.forEach(map => {
+            categoryCounts[map.category] =
+                (categoryCounts[map.category] || 0) + 1;
+        });
+
+        // Render category cards
+        renderMapCategories(categoryCounts);
+
+        console.log("Map Gallery Data:", mapGalleryData);
+        console.log("Total Published Maps:", mapGalleryData.length);
+        console.log("Category Counts:", categoryCounts);
+    }
+
+    /* =================================
+      RENDER MAP CATEGORY CARDS
+    ================================= */
+
+    function renderMapCategories(categoryCounts) {
+
+        const categoryGrid = document.getElementById("mapCategoryGrid");
+
+        if (!categoryGrid) return;
+
+        categoryGrid.innerHTML = "";
+
+        mapCategories.forEach(category => {
+
+            const totalMaps = categoryCounts[category.id] || 0;
+
+            const card = document.createElement("button");
+
+            card.type = "button";
+
+            card.className = `map-category-card category-${category.id}`;
+
+            card.innerHTML = `
+                <div class="category-card-visual">
+                    <span class="category-card-icon">${category.icon}</span>
+                </div>
+
+                <div class="category-card-info">
+
+                    <h3>${category.title}</h3>
+
+                    <div class="category-card-bottom">
+
+                        <span class="category-card-count">
+                            ${totalMaps} MAP COLLECTION
+                        </span>
+
+                        <span class="category-card-action">
+                            Explore Collection →
+                        </span>
+
+                    </div>
+
+                </div>
+            `;
+
+            categoryGrid.appendChild(card);
+
+            // OPEN SELECTED MAP CATEGORY
+            card.addEventListener("click", () => {
+                openMapCategory(category);
+            });
+
+        });
+
+    }
+
+    /* =================================
+      RENDER MAP CARDS FROM SUPABASE
+    ================================= */
+
+    function renderMapCards(categoryId) {
+
+        const mapGalleryGrid = document.getElementById("mapGalleryGrid");
+
+        if (!mapGalleryGrid) return;
+
+        const filteredMaps = mapGalleryData.filter(map =>
+            map.category === categoryId
+        );
+
+        console.log("Selected category:", categoryId);
+
+        console.log(
+            "Bridge-road maps in database response:",
+            mapGalleryData.filter(map => map.category === "bridge-road")
+        );
+
+        console.log(
+            "Filtered maps:",
+            filteredMaps.map(map => ({
+                title: map.title,
+                category: map.category,
+                image_path: map.image_path
+            }))
+        );
+
+        mapGalleryGrid.innerHTML = "";
+
+        filteredMaps.forEach((map, index) => {
+
+            const imageUrl = map.image_path
+                ? supabaseClient.storage
+                    .from("geofolio-maps")
+                    .getPublicUrl(map.image_path).data.publicUrl
+                : "";
+
+            const card = document.createElement("article");
+
+            card.className = "map-card";
+
+            // Simpan UUID proyek dari Supabase
+            card.dataset.id = map.id;
+
+            // Simpan informasi untuk Map Detail Viewer
+            card.dataset.title = map.title || "-";
+            card.dataset.description = map.description || "-";
+            card.dataset.category = map.category || "-";
+            card.dataset.year = map.year || "-";
+            card.dataset.software = map.software || "-";
+            card.dataset.method = map.method || "-";
+            card.dataset.image = imageUrl;
+            card.dataset.alt = map.alt_text || map.title || "Map preview";
+
+            // Hanya tampilkan gambar peta
+            card.innerHTML = `
+                <div class="map-card-image">
+
+                    ${imageUrl ? `
+                        <img
+                            src="${imageUrl}"
+                            alt="${map.alt_text || map.title}"
+                            class="map-gallery-thumbnail"
+                            loading="lazy"
+                        >
+                    ` : `
+                        <div class="map-placeholder">
+                            <span>GEOSPATIAL COLLECTION</span>
+                            <strong>MAP PREVIEW</strong>
+                        </div>
+                    `}
+
+                </div>
+            `;
+
+            mapGalleryGrid.appendChild(card);
+
+            const previewImage = card.querySelector("img");
+
+            if (previewImage) {
+
+                previewImage.addEventListener("load", () => {
+                    console.log("IMAGE LOADED:", map.title, imageUrl);
+                });
+
+                previewImage.addEventListener("error", () => {
+                    console.error("IMAGE FAILED:", map.title, imageUrl);
+                });
+
+            }
+
+        });
+
+        console.log("Total maps rendered:", mapGalleryGrid.children.length);
+    }
+
+    /* =================================
+      OPEN MAP CATEGORY COLLECTION
+    ================================= */
+
+    function openMapCategory(category) {
+
+        const categoryGrid = document.getElementById("mapCategoryGrid");
+        const mapGalleryGrid = document.getElementById("mapGalleryGrid");
+
+        renderMapCards(category.id);
+
+        // Show only maps from selected category
+        document.querySelectorAll(".map-card").forEach(card => {
+
+            card.style.display =
+                card.dataset.category === category.id ? "" : "none";
+
+        });
+
+        // Switch from category cards to map collection
+        categoryGrid.style.display = "none";
+        mapGalleryGrid.style.display = "grid";
+
+        // Scroll to map collection
+        mapGalleryGrid.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        
+
+        const backButton = document.querySelector(".map-collection-back");
+        backButton.style.display = "block";
+
+
+    }
+
+    /* =================================
+      BACK TO MAP CATEGORIES
+    ================================= */
+
+    document.getElementById("backToCategories").addEventListener("click", () => {
+
+        const categoryGrid = document.getElementById("mapCategoryGrid");
+        const mapGalleryGrid = document.getElementById("mapGalleryGrid");
+        const backButton = document.querySelector(".map-collection-back");
+
+        // Hide map collection
+        mapGalleryGrid.style.display = "none";
+        backButton.style.display = "none";
+
+        // Show category cards
+        categoryGrid.style.display = "grid";
+
+        // Reset map visibility
+        document.querySelectorAll(".map-card").forEach(card => {
+            card.style.display = "";
+        });
+
+        categoryGrid.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    });
+
     /* =====================================
       INLINE SKILL DETAIL PANEL
     ===================================== */
@@ -1232,7 +2697,7 @@
                 { name: "ArcGIS Experience Builder", value: 85 },
                 { name: "ArcGIS Online", value: 85 },
                 { name: "Web Map Configuration", value: 85 },
-                { name: "Leaflet.js", value: 65 }
+                { name: "Leaflet.js", value: 70 }
             ]
         },
 
@@ -1435,6 +2900,346 @@
             closeSkillModal();
         }
     });
+
+    /* =========================================
+      MAP GALLERY FILTER
+    ========================================= */
+
+    const galleryFilters = document.querySelectorAll(".gallery-filter");
+    const mapCards = document.querySelectorAll(".map-card");
+
+    galleryFilters.forEach(filter => {
+        filter.addEventListener("click", () => {
+
+            // Hapus status aktif dari semua tombol
+            galleryFilters.forEach(button => {
+                button.classList.remove("active");
+            });
+
+            // Aktifkan tombol yang dipilih
+            filter.classList.add("active");
+
+            const selectedCategory = filter.dataset.filter;
+
+            // Tampilkan kartu sesuai kategori
+            mapCards.forEach(card => {
+                const cardCategory = card.dataset.category;
+
+                if (
+                    selectedCategory === "all" ||
+                    selectedCategory === cardCategory
+                ) {
+                    card.style.display = "";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+    });
+
+    /* =========================================
+      MAP GALLERY DETAIL VIEWER
+    ========================================= */
+
+    (() => {
+
+        const mapViewer = document.getElementById("mapViewer");
+        const closeMapViewer = document.getElementById("closeMapViewer");
+
+        const viewerTitle = document.getElementById("viewerTitle");
+        const viewerDescription = document.getElementById("viewerDescription");
+        const viewerCategory = document.getElementById("viewerCategory");
+        const viewerYear = document.getElementById("viewerYear");
+        const viewerSoftware = document.getElementById("viewerSoftware");
+        const viewerMethod = document.getElementById("viewerMethod");
+        const viewerPreviewTitle = document.getElementById("viewerPreviewTitle");
+        const viewerMapPreview = document.getElementById("viewerMapPreview");
+        const viewerCounter = document.getElementById("viewerCounter");
+
+        // Project Image Gallery Elements
+        const viewerGallerySection = document.getElementById("viewerGallerySection");
+        const viewerGalleryThumbnails = document.getElementById("viewerGalleryThumbnails");
+        const viewerImageCounter = document.getElementById("viewerImageCounter");
+
+        // Project Image Gallery State
+        let currentProjectImages = [];
+        let currentProjectImageIndex = 0;
+        let galleryRequestId = 0;
+
+        const previousMap = document.getElementById("previousMap");
+        const nextMap = document.getElementById("nextMap");
+
+        let currentMapIndex = 0;
+        let visibleMaps = [];
+
+        // Mengambil daftar kartu yang sedang ditampilkan
+        function getVisibleMaps() {
+            return Array.from(document.querySelectorAll(".map-card"))
+                .filter(card => card.style.display !== "none");
+        }
+
+        // =================================
+        // LOAD PROJECT GALLERY IMAGES
+        // =================================
+
+        async function loadProjectGalleryImages(card) {
+
+            const requestId = ++galleryRequestId;
+
+            const mapId = card.dataset.id;
+
+            currentProjectImages = [];
+            currentProjectImageIndex = 0;
+
+            viewerGalleryThumbnails.innerHTML = "";
+            viewerGallerySection.style.display = "none";
+
+            if (!mapId) {
+                console.error("Map ID not found.");
+                return;
+            }
+
+            // Get cover image
+            const coverUrl = card.dataset.image;
+
+            if (coverUrl) {
+
+                currentProjectImages.push({
+                    url: coverUrl,
+                    alt: card.dataset.alt || card.dataset.title || "Map cover"
+                });
+
+            }
+
+            // Get additional gallery images
+            const { data: galleryData, error } = await supabaseClient
+                .from("map_images")
+                .select("image_path, alt_text, sort_order")
+                .eq("map_id", mapId)
+                .order("sort_order", { ascending: true });
+
+            if (error) {
+                console.error("Failed to load project gallery:", error);
+            } else if (galleryData) {
+
+                galleryData.forEach(image => {
+
+                    const { data: imageData } = supabaseClient
+                        .storage
+                        .from("geofolio-maps")
+                        .getPublicUrl(image.image_path);
+
+                    currentProjectImages.push({
+                        url: imageData.publicUrl,
+                        alt: image.alt_text || card.dataset.title || "Project image"
+                    });
+
+                });
+            }
+
+            // Render only if this is still the latest project request
+            if (requestId !== galleryRequestId) return;
+
+            renderProjectGallery();
+        }
+
+        // =================================
+        // RENDER PROJECT IMAGE GALLERY
+        // =================================
+
+        function renderProjectGallery() {
+
+            viewerMapPreview.innerHTML = "";
+            viewerGalleryThumbnails.innerHTML = "";
+
+            if (currentProjectImages.length === 0) {
+
+                viewerMapPreview.innerHTML = `
+                    <div class="viewer-map-placeholder">
+                        <span>MAP PREVIEW</span>
+                        <strong>NO IMAGE AVAILABLE</strong>
+                    </div>
+                `;
+
+                viewerGallerySection.style.display = "none";
+                return;
+            }
+
+            // Tampilkan gambar utama
+            const currentImage = currentProjectImages[currentProjectImageIndex];
+
+            const previewImage = document.createElement("img");
+
+            previewImage.src = currentImage.url;
+            previewImage.alt = currentImage.alt;
+            previewImage.className = "viewer-map-image";
+
+            viewerMapPreview.appendChild(previewImage);
+
+            // Perbarui penghitung gambar
+            const number = String(currentProjectImageIndex + 1).padStart(2, "0");
+            const total = String(currentProjectImages.length).padStart(2, "0");
+
+            viewerImageCounter.textContent = `${number} / ${total}`;
+
+            // Jika hanya ada satu gambar, sembunyikan thumbnail gallery
+            if (currentProjectImages.length <= 1) {
+                viewerGallerySection.style.display = "none";
+                return;
+            }
+
+            viewerGallerySection.style.display = "block";
+
+            // Buat thumbnail setiap gambar
+            currentProjectImages.forEach((image, index) => {
+
+                const thumbnail = document.createElement("button");
+
+                thumbnail.type = "button";
+                thumbnail.className = "viewer-gallery-thumb";
+
+                if (index === currentProjectImageIndex) {
+                    thumbnail.classList.add("active");
+                }
+
+                const thumbnailImage = document.createElement("img");
+
+                thumbnailImage.src = image.url;
+                thumbnailImage.alt = image.alt;
+                thumbnailImage.loading = "lazy";
+
+                thumbnail.appendChild(thumbnailImage);
+
+                thumbnail.addEventListener("click", () => {
+
+                    currentProjectImageIndex = index;
+
+                    renderProjectGallery();
+
+                });
+
+                viewerGalleryThumbnails.appendChild(thumbnail);
+
+            });
+        }
+
+        // Mengisi informasi viewer
+        function renderMapDetails(card) {
+
+            const title = card.dataset.title || "-";
+            const description = card.dataset.description || "-";
+            const categoryId = card.dataset.category || "-";
+            const year = card.dataset.year || "-";
+
+            const category = mapCategories.find(c => c.id === categoryId);
+
+            viewerTitle.textContent = title;
+            viewerDescription.textContent = description;
+            viewerCategory.textContent = category?.title || categoryId;
+            viewerYear.textContent = year;
+            viewerSoftware.textContent = card.dataset.software || "-";
+            viewerMethod.textContent = card.dataset.method || "-";
+            viewerPreviewTitle.textContent = title;
+
+            // Load all images belonging to this project
+            loadProjectGalleryImages(card);
+
+            const number = String(currentMapIndex + 1).padStart(2, "0");
+            const total = String(visibleMaps.length).padStart(2, "0");
+
+            viewerCounter.textContent = `${number} / ${total}`;
+        }
+
+        // Membuka viewer
+        function openMapViewer(card) {
+
+            visibleMaps = getVisibleMaps();
+            currentMapIndex = visibleMaps.indexOf(card);
+
+            if (currentMapIndex < 0) return;
+
+            renderMapDetails(card);
+
+            mapViewer.classList.add("active");
+            mapViewer.setAttribute("aria-hidden", "false");
+
+            document.body.style.overflow = "hidden";
+            closeMapViewer.focus();
+        }
+
+        // Menutup viewer
+        function closeViewer() {
+
+            mapViewer.classList.remove("active");
+            mapViewer.setAttribute("aria-hidden", "true");
+
+            document.body.style.overflow = "";
+        }
+
+        // Navigasi peta
+        function navigateMap(direction) {
+
+            if (visibleMaps.length === 0) return;
+
+            currentMapIndex =
+                (currentMapIndex + direction + visibleMaps.length)
+                % visibleMaps.length;
+
+            renderMapDetails(visibleMaps[currentMapIndex]);
+        }
+
+        // EVENT DELEGATION FOR DYNAMIC MAP CARDS
+        const mapGalleryGrid = document.getElementById("mapGalleryGrid");
+
+        if (mapGalleryGrid) {
+
+            mapGalleryGrid.addEventListener("click", event => {
+
+                const card = event.target.closest(".map-card");
+
+                if (!card) return;
+
+                    openMapViewer(card);
+
+            });
+
+        }
+
+        // Event tombol navigasi
+        closeMapViewer.addEventListener("click", closeViewer);
+
+        previousMap.addEventListener("click", () => {
+            navigateMap(-1);
+        });
+
+        nextMap.addEventListener("click", () => {
+            navigateMap(1);
+        });
+
+        // Klik area luar viewer untuk menutup
+        mapViewer.addEventListener("click", event => {
+            if (event.target === mapViewer) {
+                closeViewer();
+            }
+        });
+
+        // Tombol Escape untuk menutup viewer
+        document.addEventListener("keydown", event => {
+            if (
+                event.key === "Escape" &&
+                mapViewer.classList.contains("active")
+            ) {
+                closeViewer();
+            }
+        });
+
+    })();
+
+    /* =================================
+      INITIALIZE MAP GALLERY
+    ================================= */
+
+    loadMapCategories();
 
   </script>
 </body>

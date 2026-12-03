@@ -1,0 +1,1860 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GEOFOLIO Map Upload Dashboard">
+    <title>Map Upload | GEOFOLIO</title>
+
+    <style>
+    
+:root {
+    --admin-bg: #071321;
+    --admin-panel: #0d1d30;
+    --admin-panel-light: #12263d;
+    --admin-border: rgba(148, 180, 210, 0.16);
+    --admin-text: #e8f1fa;
+    --admin-muted: #8fa4ba;
+    --admin-cyan: #38c8e8;
+    --admin-cyan-dark: #159bbd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--admin-bg);
+    color: var(--admin-text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+.admin-header {
+    min-height: 76px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--admin-border);
+    background: rgba(7, 19, 33, 0.95);
+}
+
+.admin-logo {
+    color: #fff;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.admin-logo span {
+    color: var(--admin-cyan);
+}
+
+.admin-header-right {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.admin-status {
+    color: var(--admin-muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #35d69b;
+    box-shadow: 0 0 10px rgba(53, 214, 155, 0.5);
+}
+
+.back-portfolio {
+    color: var(--admin-muted);
+    font-size: 12px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.back-portfolio:hover {
+    color: var(--admin-cyan);
+}
+
+/* MAIN CONTAINER */
+
+.admin-container {
+    width: min(900px, 90%);
+    margin: 65px auto 100px;
+}
+
+.admin-intro {
+    margin-bottom: 38px;
+}
+
+.section-eyebrow {
+    color: var(--admin-cyan);
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    font-weight: 700;
+}
+
+.admin-intro h1 {
+    font-size: clamp(32px, 5vw, 46px);
+    margin: 12px 0;
+    letter-spacing: -1.5px;
+}
+
+.admin-intro h1 span {
+    color: var(--admin-cyan);
+}
+
+.admin-intro p {
+    color: var(--admin-muted);
+    font-size: 14px;
+    max-width: 570px;
+}
+
+/* UPLOAD SECTION */
+
+.upload-section {
+    background: var(--admin-panel);
+    border: 1px solid var(--admin-border);
+    border-radius: 14px;
+    padding: 38px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.upload-section-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.section-number {
+    color: var(--admin-cyan);
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    font-weight: 700;
+}
+
+.upload-section-heading h2 {
+    font-size: 21px;
+    margin-top: 5px;
+}
+
+/* FORM */
+
+#mapUploadForm {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    color: #dce8f4;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--admin-border);
+    border-radius: 7px;
+    outline: none;
+    background: var(--admin-panel-light);
+    color: var(--admin-text);
+    font-family: inherit;
+    font-size: 13px;
+    transition: border 0.3s, box-shadow 0.3s;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #647d95;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--admin-cyan);
+    box-shadow: 0 0 0 3px rgba(56, 200, 232, 0.08);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+/* FILE INPUT */
+
+.form-group input[type="file"] {
+    padding: 13px;
+    cursor: pointer;
+}
+
+.form-group input[type="file"]::file-selector-button {
+    background: rgba(56, 200, 232, 0.12);
+    color: var(--admin-cyan);
+    border: 1px solid rgba(56, 200, 232, 0.25);
+    padding: 9px 14px;
+    border-radius: 5px;
+    margin-right: 14px;
+    cursor: pointer;
+}
+
+/* PUBLISH BUTTON */
+
+.upload-actions {
+    margin-top: 10px;
+    padding-top: 25px;
+    border-top: 1px solid var(--admin-border);
+    display: flex;
+    justify-content: flex-end;
+}
+
+#publishMapBtn {
+    background: var(--admin-cyan);
+    color: #061421;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#publishMapBtn:hover {
+    background: #70def4;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(56, 200, 232, 0.2);
+}
+
+#publishMapBtn span {
+    margin-left: 12px;
+    font-size: 16px;
+}
+
+#uploadMessage {
+    font-size: 12px;
+    color: var(--admin-muted);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .admin-header {
+        padding: 0 5%;
+        min-height: 68px;
+    }
+
+    .admin-header-right {
+        gap: 12px;
+    }
+
+    .admin-status {
+        display: none;
+    }
+
+    .admin-container {
+        width: 92%;
+        margin-top: 42px;
+    }
+
+    .upload-section {
+        padding: 23px 18px;
+    }
+
+    .upload-actions {
+        justify-content: stretch;
+    }
+
+    #publishMapBtn {
+        width: 100%;
+    }
+}
+
+
+/* MAP IMAGE PREVIEW */
+
+.image-preview-container {
+    display: none;
+    margin-top: 12px;
+    padding: 15px;
+    background: rgba(4, 15, 27, 0.55);
+    border: 1px solid var(--admin-border);
+    border-radius: 9px;
+}
+
+.image-preview-container.active {
+    display: block;
+    animation: previewFadeIn 0.35s ease;
+}
+
+@keyframes previewFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.image-preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    color: var(--admin-cyan);
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    font-weight: 700;
+}
+
+#imageFileSize {
+    color: var(--admin-muted);
+    letter-spacing: 0;
+    font-weight: 400;
+}
+
+.image-preview-area {
+    width: 100%;
+    max-height: 380px;
+    background: #071321;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#imagePreview {
+    display: block;
+    max-width: 100%;
+    max-height: 380px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.image-preview-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    color: var(--admin-muted);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.preview-file-icon {
+    color: var(--admin-cyan);
+    font-size: 18px;
+}
+
+
+/* UPLOAD STATUS */
+
+#uploadMessage {
+    padding: 12px 15px;
+    border-radius: 6px;
+    display: none;
+    line-height: 1.6;
+}
+
+#uploadMessage.success {
+    display: block;
+    color: #5de0ae;
+    background: rgba(53, 214, 155, 0.09);
+    border: 1px solid rgba(53, 214, 155, 0.2);
+}
+
+#uploadMessage.error {
+    display: block;
+    color: #ff8585;
+    background: rgba(255, 80, 80, 0.08);
+    border: 1px solid rgba(255, 80, 80, 0.2);
+}
+
+#publishMapBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =================================
+   MAP MANAGEMENT DASHBOARD
+================================= */
+
+.management-section {
+    margin-top: 70px;
+}
+
+.management-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.management-header h2 {
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.management-header h2 span {
+    color: var(--admin-cyan);
+}
+
+.management-header p {
+    color: var(--admin-muted);
+    font-size: 13px;
+}
+
+#refreshMapsBtn {
+    padding: 11px 17px;
+    border: 1px solid var(--admin-border);
+    border-radius: 6px;
+    background: var(--admin-panel);
+    color: var(--admin-cyan);
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#refreshMapsBtn:hover {
+    background: var(--admin-panel-light);
+    border-color: var(--admin-cyan);
+}
+
+/* STATISTICS */
+
+.management-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.management-stat-card {
+    padding: 22px;
+    background: var(--admin-panel);
+    border: 1px solid var(--admin-border);
+    border-radius: 9px;
+}
+
+.management-stat-card span {
+    display: block;
+    color: var(--admin-muted);
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    margin-bottom: 10px;
+}
+
+.management-stat-card strong {
+    color: var(--admin-cyan);
+    font-size: 28px;
+}
+
+/* MAP LIST */
+
+.management-list-container {
+    background: var(--admin-panel);
+    border: 1px solid var(--admin-border);
+    border-radius: 12px;
+    padding: 28px;
+}
+
+.management-list-header {
+    margin-bottom: 25px;
+}
+
+.management-list-header h3 {
+    font-size: 20px;
+    margin-top: 6px;
+}
+
+.management-empty {
+    padding: 35px 15px;
+    text-align: center;
+    color: var(--admin-muted);
+    font-size: 13px;
+    border: 1px dashed var(--admin-border);
+    border-radius: 8px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .management-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .management-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .management-list-container {
+        padding: 20px 15px;
+    }
+
+}
+
+/* MANAGEMENT ACCESS */
+
+.management-access {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+    max-width: 480px;
+}
+
+.management-access input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+    background: var(--admin-bg);
+    border: 1px solid var(--admin-border);
+    border-radius: 6px;
+    color: var(--admin-text);
+    outline: none;
+}
+
+.management-access input:focus {
+    border-color: var(--admin-cyan);
+}
+
+.management-access button {
+    padding: 12px 16px;
+    background: var(--admin-cyan);
+    border: none;
+    border-radius: 6px;
+    color: #071525;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.management-access button:hover {
+    background: var(--admin-cyan-dark);
+}
+
+@media (max-width: 600px) {
+    .management-access {
+        flex-direction: column;
+    }
+}
+
+/* MANAGEMENT MAP CARDS */
+
+.management-map-card {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.management-map-image {
+    width: 100%;
+    height: 120px;
+    overflow: hidden;
+    border-radius: 7px;
+    background: var(--admin-bg);
+}
+
+.management-map-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.management-map-info {
+    min-width: 0;
+}
+
+.management-map-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 9px;
+}
+
+.management-map-category {
+    color: var(--admin-cyan);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.management-map-status {
+    color: #6ed6a2;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.management-map-info h4 {
+    color: var(--admin-text);
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.management-map-info p {
+    color: var(--admin-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.management-map-meta {
+    display: flex;
+    gap: 18px;
+    margin-top: 12px;
+    color: var(--admin-muted);
+    font-size: 10px;
+}
+
+@media (max-width: 600px) {
+
+    .management-map-card {
+        grid-template-columns: 1fr;
+    }
+
+    .management-map-image {
+        height: 180px;
+    }
+
+}
+
+/* MANAGEMENT ACTION BUTTONS */
+
+.management-map-actions {
+    display: flex;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+.management-map-actions button {
+    padding: 9px 14px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.management-edit-btn {
+    color: var(--admin-cyan);
+    background: rgba(0, 196, 220, 0.08);
+    border: 1px solid var(--admin-cyan);
+}
+
+.management-edit-btn:hover {
+    background: var(--admin-cyan);
+    color: #071525;
+}
+
+.management-delete-btn {
+    color: #ff8585;
+    background: rgba(255, 90, 90, 0.07);
+    border: 1px solid rgba(255, 100, 100, 0.5);
+}
+
+.management-delete-btn:hover {
+    background: #d94c4c;
+    color: white;
+    border-color: #d94c4c;
+}
+
+/* =================================
+   EDIT MAP PANEL
+================================= */
+
+.edit-map-panel {
+    margin-bottom: 28px;
+    padding: 28px;
+    background: var(--admin-panel);
+    border: 1px solid var(--admin-cyan);
+    border-radius: 12px;
+}
+
+.edit-map-header {
+    margin-bottom: 25px;
+}
+
+.edit-map-header h3 {
+    margin: 9px 0;
+    font-size: 22px;
+}
+
+.edit-map-header h3 span {
+    color: var(--admin-cyan);
+}
+
+.edit-map-header p {
+    color: var(--admin-muted);
+    font-size: 12px;
+}
+
+.edit-map-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.edit-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.edit-form-group label {
+    color: var(--admin-muted);
+    font-size: 11px;
+}
+
+.edit-form-group input,
+.edit-form-group select,
+.edit-form-group textarea {
+    width: 100%;
+    padding: 12px;
+    background: var(--admin-bg);
+    border: 1px solid var(--admin-border);
+    border-radius: 6px;
+    color: var(--admin-text);
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+.edit-form-group input:focus,
+.edit-form-group select:focus,
+.edit-form-group textarea:focus {
+    border-color: var(--admin-cyan);
+}
+
+.edit-form-group select option {
+    background: var(--admin-panel);
+}
+
+.edit-form-group small {
+    color: var(--admin-muted);
+    font-size: 10px;
+}
+
+.edit-form-full {
+    grid-column: 1 / -1;
+}
+
+.edit-map-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.edit-map-actions button {
+    padding: 11px 18px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#cancelEditMapBtn {
+    color: var(--admin-muted);
+    background: transparent;
+    border: 1px solid var(--admin-border);
+}
+
+#saveEditMapBtn {
+    color: #071525;
+    background: var(--admin-cyan);
+    border: 1px solid var(--admin-cyan);
+}
+
+#editMapMessage {
+    margin-top: 15px;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .edit-map-panel {
+        padding: 20px 15px;
+    }
+
+    .edit-map-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .edit-form-full {
+        grid-column: auto;
+    }
+}
+/* =================================
+   PROJECT GALLERY IMAGE PREVIEW
+================================= */
+
+.gallery-preview-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.gallery-preview-item {
+    position: relative;
+    border: 1px solid var(--admin-border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--admin-panel);
+}
+
+.gallery-preview-item img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-preview-info {
+    padding: 8px;
+    font-size: 11px;
+    color: var(--admin-muted);
+    overflow-wrap: anywhere;
+}
+
+.gallery-preview-count {
+    margin-top: 12px;
+    color: var(--admin-cyan);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Admin Upload Header -->
+    <header class="admin-header">
+        <a href="index.html" class="admin-logo">
+            GEO<span>FOLIO</span>
+        </a>
+
+        <div class="admin-header-right">
+            <span class="admin-status">
+                <span class="status-dot"></span>
+                PRIVATE WORKSPACE
+            </span>
+
+            <a href="index.html" class="back-portfolio">
+                ← Back to Portfolio
+            </a>
+        </div>
+    </header>
+
+
+    <!-- Main Admin Content -->
+    <main class="admin-container">
+
+        <!-- Page Introduction -->
+        <section class="admin-intro">
+            <span class="section-eyebrow">
+                GEOSPATIAL CONTENT MANAGEMENT
+            </span>
+
+            <h1>Map Gallery <span>Upload</span></h1>
+
+            <p>
+                Manage and publish your geospatial mapping projects
+                directly to the GEOFOLIO portfolio.
+            </p>
+        </section>
+
+
+        <!-- Upload Form Section -->
+        <section class="upload-section">
+
+            <div class="upload-section-heading">
+                <div>
+                    <span class="section-number">01 / MAP INFORMATION</span>
+                    <h2>Project Details</h2>
+                </div>
+            </div>
+
+            <form id="mapUploadForm">
+
+                <!-- Map Title -->
+                <div class="form-group">
+                    <label for="mapTitle">Map Title</label>
+                    <input
+                        type="text"
+                        id="mapTitle"
+                        name="title"
+                        placeholder="e.g. National Road Network Mapping"
+                        required
+                    >
+                </div>
+
+
+                <!-- Category -->
+                <div class="form-group">
+                    <label for="mapCategory">Map Category</label>
+                    <select id="mapCategory" name="category" required>
+                        <option value="">Select map category</option>
+                        <option value="infrastructure">Infrastructure Mapping</option>
+                        <option value="bridge-road">Bridge & Road Asset</option>
+                        <option value="disaster">Disaster & Risk Mapping</option>
+                        <option value="spatial">Spatial Analysis</option>
+                        <option value="remote-sensing">Remote Sensing</option>
+                        <option value="shms">SHMS & Structural Monitoring</option>
+                    </select>
+                </div>
+
+
+                <!-- Year -->
+                <div class="form-group">
+                    <label for="mapYear">Project Year</label>
+                    <input
+                        type="number"
+                        id="mapYear"
+                        name="year"
+                        placeholder="e.g. 2026"
+                        min="2000"
+                        max="2100"
+                        required
+                    >
+                </div>
+
+
+                <!-- Software -->
+                <div class="form-group">
+                    <label for="mapSoftware">Software / Platform</label>
+                    <input
+                        type="text"
+                        id="mapSoftware"
+                        name="software"
+                        placeholder="e.g. ArcGIS Pro, QGIS, Python"
+                    >
+                </div>
+
+
+                <!-- Method -->
+                <div class="form-group">
+                    <label for="mapMethod">Method / Analysis</label>
+                    <input
+                        type="text"
+                        id="mapMethod"
+                        name="method"
+                        placeholder="e.g. Spatial Analysis, Network Analysis"
+                    >
+                </div>
+
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label for="mapDescription">Project Description</label>
+                    <textarea
+                        id="mapDescription"
+                        name="description"
+                        rows="4"
+                        placeholder="Describe the mapping project..."
+                        required
+                    ></textarea>
+                </div>
+
+                    <!-- Project Gallery Images -->
+                    <div class="form-group">
+                        <label for="mapGalleryImages">
+                            Project Images
+                        </label>
+
+                        <input
+                            type="file"
+                            id="mapGalleryImages"
+                            accept="image/png, image/jpeg, image/webp"
+                            multiple
+                        >
+
+                        <small>
+                            Select multiple images. The first image will be used as the main cover.
+                            Other images will appear in the project gallery.
+                            Maximum 30 MB per image.
+                        </small>
+
+                        <div id="galleryPreviewContainer" class="gallery-preview-container"></div>
+                    </div>
+
+                </div>
+
+                <!-- Upload Security -->
+                <div class="upload-section-heading">
+                    <div>
+                        <span class="section-number">03 / UPLOAD SECURITY</span>
+                        <h2>Private Access</h2>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="uploadPassword">Upload Password</label>
+
+                    <input
+                        type="password"
+                        id="uploadPassword"
+                        name="password"
+                        placeholder="Enter your private upload password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <!-- Publish -->
+                <div class="upload-actions">
+                    <button type="submit" id="publishMapBtn">
+                        Publish Map
+                        <span>↗</span>
+                    </button>
+                </div>
+
+                <div id="uploadMessage" aria-live="polite"></div>
+
+            </form>
+        </section>
+
+        <!-- MAP MANAGEMENT SECTION -->
+        <section class="management-section">
+
+            <div class="management-header">
+
+                <div>
+                    <span class="section-eyebrow">
+                        GEOSPATIAL CONTENT MANAGEMENT
+                    </span>
+
+                    <h2>Map <span>Management</span></h2>
+
+                    <p>
+                        Manage your published maps and geospatial collections.
+                    </p>
+                </div>
+
+                <button type="button" id="refreshMapsBtn">
+                    ↻ Refresh Maps
+                </button>
+
+            </div>
+
+
+            <!-- MAP STATISTICS -->
+            <div class="management-stats">
+
+                <div class="management-stat-card">
+                    <span>TOTAL MAPS</span>
+                    <strong id="totalMapsCount">-</strong>
+                </div>
+
+                <div class="management-stat-card">
+                    <span>PUBLISHED</span>
+                    <strong id="publishedMapsCount">-</strong>
+                </div>
+
+                <div class="management-stat-card">
+                    <span>CATEGORIES</span>
+                    <strong id="categoriesCount">-</strong>
+                </div>
+
+            </div>
+
+            <!-- MAP LIST -->
+            <div class="management-list-container">
+
+                <div class="management-list-header">
+
+                    <div>
+                        <span class="section-number">
+                            04 / YOUR MAP COLLECTION
+                        </span>
+
+                        <h3>Published Maps</h3>
+
+                        <p>Enter your admin password to access the map collection.</p>
+                    </div>
+
+                    <div class="management-access">
+
+                        <input
+                            type="password"
+                            id="managementPassword"
+                            placeholder="Enter admin password"
+                            autocomplete="current-password"
+                        >
+
+                        <button type="button" id="loadMapsBtn">
+                            Load Collection
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div id="managementMapsList">
+
+                    <div class="management-empty">
+                        Map management list will appear here.
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- EDIT MAP PANEL -->
+
+            <div id="editMapPanel" class="edit-map-panel" style="display: none;">
+
+                <div class="edit-map-header">
+                    <div>
+                        <span class="section-number">05 / EDIT COLLECTION</span>
+                        <h3>Edit <span>Map Information</span></h3>
+                        <p>Update the information of your selected map.</p>
+                    </div>
+                </div>
+
+                <input type="hidden" id="editMapId">
+
+                <div class="edit-map-form-grid">
+
+                    <div class="edit-form-group">
+                        <label for="editMapTitle">Map Title</label>
+                        <input type="text" id="editMapTitle">
+                    </div>
+
+                    <div class="edit-form-group">
+                        <label for="editMapCategory">Category</label>
+                        <select id="editMapCategory">
+                            <option value="infrastructure">Infrastructure Mapping</option>
+                            <option value="bridge-road">Bridge & Road Asset</option>
+                            <option value="disaster">Disaster & Risk Mapping</option>
+                            <option value="spatial">Spatial Analysis</option>
+                            <option value="remote-sensing">Remote Sensing</option>
+                            <option value="shms">SHMS & Structural Monitoring</option>
+                        </select>
+                    </div>
+
+                    <div class="edit-form-group">
+                        <label for="editMapYear">Year</label>
+                        <input type="number" id="editMapYear">
+                    </div>
+
+                    <div class="edit-form-group">
+                        <label for="editMapSoftware">Software</label>
+                        <input type="text" id="editMapSoftware">
+                    </div>
+
+                    <div class="edit-form-group">
+                        <label for="editMapMethod">Method</label>
+                        <input type="text" id="editMapMethod">
+                    </div>
+
+                    <div class="edit-form-group edit-form-full">
+                        <label for="editMapDescription">Description</label>
+                        <textarea id="editMapDescription" rows="4"></textarea>
+                    </div>
+
+                    <div class="edit-form-group edit-form-full">
+                        <label for="editMapImage">Replace Map Image (Optional)</label>
+                        <input
+                            type="file"
+                            id="editMapImage"
+                            accept="image/png,image/jpeg,image/webp"
+                        >
+                        <small>Leave empty if you do not want to change the current image.</small>
+                    </div>
+
+                </div>
+
+                <div class="edit-map-actions">
+                    <button type="button" id="cancelEditMapBtn">
+                        Cancel
+                    </button>
+
+                    <button type="button" id="saveEditMapBtn">
+                        Save Changes
+                    </button>
+                </div>
+
+                <div id="editMapMessage"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+
+
+/* =================================
+   GEOFOLIO SUPABASE MAP UPLOAD
+================================= */
+
+const mapUploadForm = document.getElementById("mapUploadForm");
+const publishMapBtn = document.getElementById("publishMapBtn");
+const uploadMessage = document.getElementById("uploadMessage");
+
+const EDGE_FUNCTION_URL =
+    "https://hgfgvekfbnksaitfoqdc.supabase.co/functions/v1/geofolio-upload-map";
+
+
+/* =================================
+   OPEN EDIT MAP FORM
+================================= */
+
+function openEditMap(map) {
+
+    document.getElementById("editMapId").value = map.id;
+
+    document.getElementById("editMapTitle").value =
+        map.title || "";
+
+    document.getElementById("editMapCategory").value =
+        map.category || "infrastructure";
+
+    document.getElementById("editMapYear").value =
+        map.year || "";
+
+    document.getElementById("editMapSoftware").value =
+        map.software || "";
+
+    document.getElementById("editMapMethod").value =
+        map.method || "";
+
+    document.getElementById("editMapDescription").value =
+        map.description || "";
+
+    document.getElementById("editMapImage").value = "";
+
+    document.getElementById("editMapMessage").textContent = "";
+
+    const panel = document.getElementById("editMapPanel");
+
+    panel.style.display = "block";
+
+    panel.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+
+/* =================================
+   CLOSE EDIT MAP FORM
+================================= */
+
+function closeEditMap() {
+
+    document.getElementById("editMapPanel").style.display = "none";
+
+    document.getElementById("editMapId").value = "";
+
+    document.getElementById("editMapForm");
+
+    document.getElementById("editMapImage").value = "";
+
+}
+
+
+/* =================================
+   SAVE EDITED MAP
+================================= */
+
+async function saveEditMap() {
+
+    const saveButton = document.getElementById("saveEditMapBtn");
+    const message = document.getElementById("editMapMessage");
+
+    const password = document.getElementById("managementPassword").value.trim();
+
+    const mapId = document.getElementById("editMapId").value;
+    const title = document.getElementById("editMapTitle").value.trim();
+    const category = document.getElementById("editMapCategory").value;
+    const year = document.getElementById("editMapYear").value;
+    const software = document.getElementById("editMapSoftware").value.trim();
+    const method = document.getElementById("editMapMethod").value.trim();
+    const description = document.getElementById("editMapDescription").value.trim();
+
+    const imageFile = document.getElementById("editMapImage").files[0];
+
+    if (!password || !mapId || !title || !year || !description) {
+        message.textContent = "Please complete all required fields.";
+        message.style.color = "#ff8585";
+        return;
+    }
+
+    const yearNumber = Number(year);
+
+    if (!Number.isInteger(yearNumber) || yearNumber < 1900 || yearNumber > 2100) {
+        message.textContent = "Please enter a valid year.";
+        message.style.color = "#ff8585";
+        return;
+    }
+
+    if (imageFile && imageFile.size > 30 * 1024 * 1024) {
+        message.textContent = "Image size must not exceed 30 MB.";
+        message.style.color = "#ff8585";
+        return;
+    }
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    message.textContent = "Updating map information...";
+    message.style.color = "var(--admin-muted)";
+
+    try {
+
+        const formData = new FormData();
+
+        formData.append("action", "update");
+        formData.append("password", password);
+        formData.append("id", mapId);
+        formData.append("title", title);
+        formData.append("category", category);
+        formData.append("year", year);
+        formData.append("software", software);
+        formData.append("method", method);
+        formData.append("description", description);
+
+        if (imageFile) {
+            formData.append("image", imageFile);
+        }
+
+        const response = await fetch(EDGE_FUNCTION_URL, {
+            method: "POST",
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Unable to update map.");
+        }
+
+        message.textContent = "Map updated successfully!";
+        message.style.color = "#6ed6a2";
+
+        await loadManagementMaps();
+
+        closeEditMap();
+
+    } catch (error) {
+
+        message.textContent = error.message;
+        message.style.color = "#ff8585";
+
+    } finally {
+
+        saveButton.disabled = false;
+        saveButton.textContent = "Save Changes";
+
+    }
+}
+
+/* =================================
+   DELETE MAP
+================================= */
+
+async function deleteMap(mapId, mapTitle) {
+
+    const confirmed = confirm(
+        `Are you sure you want to delete "${mapTitle}"?\n\nThis action cannot be undone.`
+    );
+
+    if (!confirmed) return;
+
+    const password = document.getElementById("managementPassword").value.trim();
+
+    if (!password) {
+        alert("Please enter your admin password first.");
+        return;
+    }
+
+    try {
+
+        const formData = new FormData();
+
+        formData.append("action", "delete");
+        formData.append("password", password);
+        formData.append("id", mapId);
+
+        const response = await fetch(EDGE_FUNCTION_URL, {
+            method: "POST",
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Unable to delete map.");
+        }
+
+        alert("Map deleted successfully!");
+
+        // Close edit panel if the deleted map is currently being edited
+        if (document.getElementById("editMapId").value === mapId) {
+            closeEditMap();
+        }
+
+        // Refresh management list and statistics
+        await loadManagementMaps();
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+}
+
+/* =================================
+   RENDER MAP MANAGEMENT LIST
+================================= */
+
+function renderManagementMaps(maps) {
+
+    const container = document.getElementById("managementMapsList");
+
+    if (!maps || maps.length === 0) {
+        container.innerHTML = `
+            <div class="management-empty">
+                No maps found in your collection.
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = "";
+
+    maps.forEach(map => {
+
+        const imageUrl =
+            "https://hgfgvekfbnksaitfoqdc.supabase.co/storage/v1/object/public/geofolio-maps/"
+            + map.image_path;
+
+        const card = document.createElement("div");
+        card.className = "management-map-card";
+
+        card.innerHTML = `
+            <div class="management-map-image">
+                <img
+                    src="${imageUrl}"
+                    alt="${map.alt_text || map.title}"
+                >
+            </div>
+
+            <div class="management-map-info">
+
+                <div class="management-map-top">
+                    <span class="management-map-category">
+                        ${map.category.replaceAll("-", " ")}
+                    </span>
+
+                    <span class="management-map-status">
+                        ${map.is_published ? "PUBLISHED" : "DRAFT"}
+                    </span>
+                </div>
+
+                <h4>${map.title}</h4>
+
+                <p>${map.description || ""}</p>
+
+                <div class="management-map-meta">
+                    <span>${map.year || "-"}</span>
+                    <span>${map.software || "Software not specified"}</span>
+                </div>
+
+                <div class="management-map-actions">
+                    <button
+                        type="button"
+                        class="management-edit-btn"
+                        data-action="edit"
+                        data-id="${map.id}"
+                    >
+                        ✎ Edit Map
+                    </button>
+
+                    <button
+                        type="button"
+                        class="management-delete-btn"
+                        data-action="delete"
+                        data-id="${map.id}"
+                    >
+                        × Delete
+                    </button>
+                </div>
+
+            </div>
+        `;
+
+        const editButton = card.querySelector(".management-edit-btn");
+
+        editButton.addEventListener("click", () => {
+
+            openEditMap(map);
+
+        });
+
+        const deleteButton = card.querySelector(".management-delete-btn");
+
+        deleteButton.addEventListener("click", () => {
+
+            deleteMap(map.id, map.title);
+
+        });
+
+        container.appendChild(card);
+
+    });
+
+}
+
+/* =================================
+   LOAD MAP MANAGEMENT DATA
+================================= */
+
+async function loadManagementMaps() {
+
+    const passwordInput = document.getElementById("managementPassword");
+    const loadButton = document.getElementById("loadMapsBtn");
+    const messageContainer = document.getElementById("managementMapsList");
+
+    const password = passwordInput.value.trim();
+
+    if (!password) {
+        messageContainer.innerHTML = `
+            <div class="management-empty">
+                Please enter your admin password.
+            </div>
+        `;
+        return;
+    }
+
+    loadButton.disabled = true;
+    loadButton.textContent = "Loading...";
+
+    messageContainer.innerHTML = `
+        <div class="management-empty">
+            Loading map collection...
+        </div>
+    `;
+
+    try {
+
+        const formData = new FormData();
+
+        formData.append("action", "list");
+        formData.append("password", password);
+
+        const response = await fetch(EDGE_FUNCTION_URL, {
+            method: "POST",
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Failed to load maps.");
+        }
+
+        const maps = result.data.maps;
+        const statistics = result.data.statistics;
+
+        document.getElementById("totalMapsCount").textContent =
+            statistics.total;
+
+        document.getElementById("publishedMapsCount").textContent =
+            statistics.published;
+
+        document.getElementById("categoriesCount").textContent =
+            statistics.categories;
+
+        renderManagementMaps(maps);
+
+    } catch (error) {
+
+        messageContainer.innerHTML = `
+            <div class="management-empty">
+                ${error.message}
+            </div>
+        `;
+
+    } finally {
+
+        loadButton.disabled = false;
+        loadButton.textContent = "Load Collection";
+
+    }
+}
+
+document.getElementById("loadMapsBtn").addEventListener("click", () => {
+    loadManagementMaps();
+});
+
+document.getElementById("refreshMapsBtn").addEventListener("click", () => {
+    loadManagementMaps();
+});
+
+document.getElementById("cancelEditMapBtn").addEventListener("click", () => {
+    closeEditMap();
+});
+
+document.getElementById("saveEditMapBtn").addEventListener("click", () => {
+    saveEditMap();
+});
+
+mapUploadForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    uploadMessage.className = "";
+    uploadMessage.style.display = "none";
+
+    const selectedImages = document.getElementById("mapGalleryImages").files;
+
+    if (!selectedImages || selectedImages.length === 0) {
+        showUploadMessage("Please select at least one project image.", "error");
+        return;
+    }
+
+    const imageFile = selectedImages[0];
+
+    if (!imageFile) {
+        showUploadMessage("Please select a map image.", "error");
+        return;
+    }
+
+    // Prepare form data
+    const formData = new FormData();
+
+    formData.append(
+        "password",
+        document.getElementById("uploadPassword").value
+    );
+
+    formData.append(
+        "title",
+        document.getElementById("mapTitle").value.trim()
+    );
+
+    formData.append(
+        "category",
+        document.getElementById("mapCategory").value
+    );
+
+    formData.append(
+        "year",
+        document.getElementById("mapYear").value
+    );
+
+    formData.append(
+        "software",
+        document.getElementById("mapSoftware").value.trim()
+    );
+
+    formData.append(
+        "method",
+        document.getElementById("mapMethod").value.trim()
+    );
+
+    formData.append(
+        "description",
+        document.getElementById("mapDescription").value.trim()
+    );
+
+    // Append all selected images for project gallery
+    Array.from(selectedImages).forEach((file) => {
+        formData.append("galleryImages", file);
+    });
+
+    // Loading state
+    publishMapBtn.disabled = true;
+    publishMapBtn.innerHTML = "Uploading Project Images...";
+
+    try {
+
+        // Tambahkan diagnostik di sini
+        console.log(
+            "Files sent to Edge Function:",
+            formData.getAll("galleryImages").length
+        );
+
+        const response = await fetch(EDGE_FUNCTION_URL, {
+            method: "POST",
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Upload failed.");
+        }
+
+        showUploadMessage(
+            `Project successfully published with ${selectedImages.length} images to GEOFOLIO!`,
+            "success"
+        );
+
+        // Reset form
+        mapUploadForm.reset();
+
+        // Clear gallery preview
+        galleryPreviewContainer.innerHTML = "";
+
+    } catch (error) {
+
+        console.error("Map upload error:", error);
+
+        showUploadMessage(error.message, "error");
+
+    } finally {
+
+        publishMapBtn.disabled = false;
+        publishMapBtn.innerHTML = 'Publish Map <span>↗</span>';
+
+    }
+
+});
+
+
+function showUploadMessage(message, type) {
+
+    uploadMessage.textContent = message;
+    uploadMessage.className = type;
+    uploadMessage.style.display = "block";
+
+}
+
+
+// =================================
+// MULTIPLE GALLERY IMAGE PREVIEW
+// =================================
+
+const galleryImagesInput = document.getElementById("mapGalleryImages");
+const galleryPreviewContainer = document.getElementById("galleryPreviewContainer");
+
+if (galleryImagesInput && galleryPreviewContainer) {
+
+    galleryImagesInput.addEventListener("change", function () {
+
+        const files = Array.from(this.files);
+
+        galleryPreviewContainer.innerHTML = "";
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        const maxFileSize = 30 * 1024 * 1024;
+
+        // Validate selected images
+        for (const file of files) {
+
+            if (!allowedTypes.includes(file.type)) {
+                alert("Only JPG, PNG, and WEBP images are allowed.");
+                this.value = "";
+                galleryPreviewContainer.innerHTML = "";
+                return;
+            }
+
+            if (file.size > maxFileSize) {
+                alert("Each image must not exceed 30 MB.");
+                this.value = "";
+                galleryPreviewContainer.innerHTML = "";
+                return;
+            }
+
+        }
+
+        // Show image previews
+        files.forEach((file, index) => {
+
+            const reader = new FileReader();
+
+            reader.onload = function (event) {
+
+                const item = document.createElement("div");
+                item.className = "gallery-preview-item";
+
+                const image = document.createElement("img");
+                image.src = event.target.result;
+                image.alt = "Gallery image " + (index + 1);
+
+                const info = document.createElement("div");
+                info.className = "gallery-preview-info";
+                info.textContent = file.name;
+
+                item.appendChild(image);
+                item.appendChild(info);
+
+                galleryPreviewContainer.appendChild(item);
+
+            };
+
+            reader.readAsDataURL(file);
+
+        });
+
+        // Show selected image count
+        if (files.length > 0) {
+
+            const count = document.createElement("div");
+            count.className = "gallery-preview-count";
+            count.textContent = files.length + " additional image(s) selected";
+
+            galleryPreviewContainer.appendChild(count);
+
+        }
+
+    });
+
+}
+
+    </script>
+
+</body>
+</html>
